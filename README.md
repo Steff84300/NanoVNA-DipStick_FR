@@ -1,3 +1,5 @@
+![NanoVNA DipStick FR](doc/fr/captures/banner.jpg)
+
 # 🇫🇷 NanoVNA DipStick H4 — Version française
 
 **Adaptation française non officielle par F4NSE et IA.**
