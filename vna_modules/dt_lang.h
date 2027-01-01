@@ -527,5 +527,5 @@
 // Unofficial French localization credits (H4 only).
 #ifdef DT_LANG_FR
 #define DT_L_FR_UNOFFICIAL "Version française non officielle."
-#define DT_L_FR_CREDIT "Par F4NSE, modifiée le 30/12/2026."
+#define DT_L_FR_CREDIT "Par F4NSE et IA, modifiée le 30/12/2026."
 #endif
