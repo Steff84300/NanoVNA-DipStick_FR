@@ -337,6 +337,11 @@ static int wrap(int x, int y, int w, const dt_font_t *f, dt_color_t c, const cha
       if (dt_text_width(f, line) <= w || !fit) fit = len;
     }
     if (!fit) fit = len;
+#ifdef DT_LANG_FR
+    // Do not split a two-byte accented letter at the line buffer boundary.
+    if (fit > 1 && ((uint8_t)s[fit - 1] == 0xc3 || (uint8_t)s[fit - 1] == 0xc5)
+        && ((uint8_t)s[fit] & 0xc0) == 0x80) fit--;
+#endif
     memcpy(line, s, fit); line[fit] = 0;
 #if DT_SMALL
     // 2.8": never run a paragraph under the key row (the panel is half the area).
@@ -370,6 +375,11 @@ static int wrap_lines(int w, const dt_font_t *f, const char *s) {
       if (dt_text_width(f, line) <= w || !fit) fit = len;
     }
     if (!fit) fit = len;
+#ifdef DT_LANG_FR
+    // Do not split a two-byte accented letter at the line buffer boundary.
+    if (fit > 1 && ((uint8_t)s[fit - 1] == 0xc3 || (uint8_t)s[fit - 1] == 0xc5)
+        && ((uint8_t)s[fit] & 0xc0) == 0x80) fit--;
+#endif
     lines++;
     s += fit;
     while (*s == ' ') s++;
@@ -2059,7 +2069,9 @@ static void build_help(const dt_model_t *m) {
     memcpy(para, s, n); para[n] = 0;
     bool head = para[0] == '#';                       // "#TITLE" lines are headings
     if (head) dt_text(18, y, &dt_font_bodyb, T->accent_text, DT_LEFT, dt_strdup(para + 1)), y += 22;
-    else y += wrap(18, y, DT_W - 36, &dt_font_body, T->para, dt_strdup(para), 18) + 10;
+    // wrap() already saves each line in the frame pool; no need to copy
+    // the full paragraph as well, particularly for UTF-8 French text.
+    else y += wrap(18, y, DT_W - 36, &dt_font_body, T->para, para, 18) + 10;
     s += n;
     while (*s == ' ') s++;
     if (*s == '\n') s++;

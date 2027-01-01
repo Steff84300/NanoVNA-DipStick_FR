@@ -4,6 +4,7 @@
  */
 #include <string.h>
 #include "dt_gfx.h"
+#include "dt_lang.h"
 
 #define DT_MAX_PRIMS   150
 #define DT_MAX_POINTS  1200                     // Smith chart: grid circles plus a 101-point trace
@@ -156,12 +157,57 @@ static const dt_glyph_t *glyph(const dt_font_t *f, uint8_t ch) {
   return &f->g[ch - f->first];
 }
 
+#ifdef DT_LANG_FR
+// Decode Latin-1 accented letters encoded in UTF-8. Existing single-byte
+// radio symbols (0x7f..0x84) keep their original meaning.
+enum { MARK_NONE, MARK_GRAVE, MARK_ACUTE, MARK_CIRC, MARK_DIA, MARK_CED };
+static uint8_t next_text_char(const char **s, uint8_t *mark) {
+  static const struct { uint8_t base, mark; } latin[32] = {
+    [0x00] = {'A', MARK_GRAVE}, [0x01] = {'A', MARK_ACUTE},
+    [0x02] = {'A', MARK_CIRC},  [0x04] = {'A', MARK_DIA},
+    [0x07] = {'C', MARK_CED},   [0x08] = {'E', MARK_GRAVE},
+    [0x09] = {'E', MARK_ACUTE}, [0x0a] = {'E', MARK_CIRC},
+    [0x0b] = {'E', MARK_DIA},   [0x0c] = {'I', MARK_GRAVE},
+    [0x0d] = {'I', MARK_ACUTE}, [0x0e] = {'I', MARK_CIRC},
+    [0x0f] = {'I', MARK_DIA},   [0x12] = {'O', MARK_GRAVE},
+    [0x13] = {'O', MARK_ACUTE}, [0x14] = {'O', MARK_CIRC},
+    [0x16] = {'O', MARK_DIA},   [0x19] = {'U', MARK_GRAVE},
+    [0x1a] = {'U', MARK_ACUTE}, [0x1b] = {'U', MARK_CIRC},
+    [0x1c] = {'U', MARK_DIA},   [0x1d] = {'Y', MARK_ACUTE}
+  };
+  uint8_t ch = (uint8_t)**s;
+  ++*s;
+  *mark = MARK_NONE;
+  if (ch != 0xc3 && ch != 0xc5) return ch;
+  uint8_t tail = (uint8_t)**s;
+  if (tail < 0x80 || tail > 0xbf) return '?';
+  ++*s;
+  if (ch == 0xc5) {
+    if (tail == 0xb8) { *mark = MARK_DIA; return 'Y'; }
+    return '?';
+  }
+  if (tail == 0xbf) { *mark = MARK_DIA; return 'y'; }
+  unsigned code = tail & 31;
+  if (!latin[code].base) return '?';
+  *mark = latin[code].mark;
+  return latin[code].base + ((tail & 32) ? 32 : 0);
+}
+#endif
+
 static int text_width_px(const dt_font_t *f, const char *s) {
   int w = 0;
+#ifdef DT_LANG_FR
+  while (*s) {
+    uint8_t mark;
+    const dt_glyph_t *g = glyph(f, next_text_char(&s, &mark));
+    if (g) w += g->adv;
+  }
+#else
   for (; *s; s++) {
     const dt_glyph_t *g = glyph(f, (uint8_t)*s);
     if (g) w += g->adv;
   }
+#endif
   return w;
 }
 
@@ -227,11 +273,11 @@ static inline void blend(int x, int y, dt_color_t c, int a) {
   *d = SWAP16((uint16_t)((r << 11) | (g << 5) | bl));
 }
 
-static void draw_glyph(int gx, int gy, const dt_font_t *f, const dt_glyph_t *g, dt_color_t c) {
+static void draw_glyph(int gx, int gy, const dt_font_t *f, const dt_glyph_t *g, dt_color_t c, int skip_top) {
   int w = g->w, h = g->h;
   if (w == 0 || h == 0) return;
   int r0 = band_y - gy, r1 = band_y + band_h - gy;    // rows inside this band
-  if (r0 < 0) r0 = 0;
+  if (r0 < skip_top) r0 = skip_top;
   if (r1 > h) r1 = h;
   if (r0 >= r1) return;
   const uint8_t *d = f->bits + g->off;
@@ -260,14 +306,64 @@ static void draw_glyph(int gx, int gy, const dt_font_t *f, const dt_glyph_t *g, 
   }
 }
 
+#ifdef DT_LANG_FR
+// Small anti-aliased marks. Reuse the base bitmap and advance; no duplicate
+// alphabet, enlarged glyph tables, dynamic storage or added display primitives.
+static void draw_mark(int x, int y, const dt_font_t *f, const dt_glyph_t *g,
+                      uint8_t mark, int skip_top, dt_color_t c) {
+  static const uint8_t masks[5][6] = {
+    {15, 3, 0, 0, 15, 3},   // grave
+    {0, 3, 15, 3, 15, 0},   // acute
+    {3, 15, 3, 15, 0, 15},  // circumflex
+    {15, 0, 15, 15, 0, 15}, // diaeresis
+    {0, 15, 8, 12, 15, 0}   // cedilla
+  };
+  if (!mark || !g->w || !g->h) return;
+  int mw = f->height >= 32 ? 7 : f->height >= 24 ? 5 : 3;
+  int mh = f->height >= 32 ? 4 : f->height >= 24 ? 3 : 2;
+  if (mark == MARK_DIA && f->height < 24) mh = 1;
+  if (mw > g->adv) mw = g->adv;
+  int mx = x + g->xo + ((int)g->w - mw) / 2;
+  if (mx < x) mx = x;
+  if (mx + mw > x + g->adv) mx = x + g->adv - mw;
+  int top = g->yo + skip_top;
+  int my = mark == MARK_CED ? g->yo + g->h : top - mh - 1;
+  if (my < 0) my = 0;
+  if (my + mh > f->height) my = f->height - mh;
+  for (int r = 0; r < mh; r++)
+    for (int col = 0; col < mw; col++)
+      blend(mx + col, y + my + r, c, masks[mark - 1][(r * 2 / mh) * 3 + col * 3 / mw]);
+}
+#endif
+
 static void draw_text(const dt_prim_t *p) {
   int x = p->x;
-  for (const char *s = p->u.t.s; *s; s++) {
-    const dt_glyph_t *g = glyph(p->u.t.f, (uint8_t)*s);
+  const dt_font_t *f = p->u.t.f;
+#ifdef DT_LANG_FR
+  for (const char *s = p->u.t.s; *s;) {
+    uint8_t mark;
+    uint8_t ch = next_text_char(&s, &mark);
+    const dt_glyph_t *g = glyph(f, ch);
     if (!g) continue;
-    draw_glyph(x + g->xo, p->y + g->yo, p->u.t.f, g, p->c);
+    int skip_top = 0;
+    // The dot on i is removed when it is replaced by a diacritic.
+    if (mark && ch == 'i' && f->first <= 'i' && f->last >= 'i') {
+      const dt_glyph_t *e = glyph(f, 'e');
+      if (e && e->yo > g->yo) skip_top = e->yo - g->yo;
+    }
+    draw_glyph(x + g->xo, p->y + g->yo, f, g, p->c, skip_top);
+    if (mark && ch >= f->first && ch <= f->last)
+      draw_mark(x, p->y, f, g, mark, skip_top, p->c);
     x += g->adv;
   }
+#else
+  for (const char *s = p->u.t.s; *s; s++) {
+    const dt_glyph_t *g = glyph(f, (uint8_t)*s);
+    if (!g) continue;
+    draw_glyph(x + g->xo, p->y + g->yo, f, g, p->c, 0);
+    x += g->adv;
+  }
+#endif
 }
 
 // Even-odd scanline fill, sampling each row at its center
