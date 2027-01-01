@@ -83,6 +83,7 @@ Vos retours sont les bienvenus !
 
 - [Signaler un problème de traduction](https://github.com/Steff84300/NanoVNA-DipStick_FR/issues)
 - [Discussions entre utilisateurs](https://github.com/Steff84300/NanoVNA-DipStick_FR/discussions)
+-  [Présentation de la version française au projet original — Issue #490](https://github.com/HamRadioDude/NanoVNA-DipStick/issues/490)
 
 ## 👥 Auteurs et remerciements
 
