@@ -8,7 +8,7 @@ Cette adaptation francophone de [Dude Tested DipStick](https://github.com/HamRad
 
 ## Téléchargement
 
-Les fichiers de cette adaptation seront disponibles sur la page [Releases du dépôt français](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases).
+Les fichiers de cette adaptation sont disponibles sur la page [Releases du dépôt français](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases).
 
 | Fichier | Description |
 | --- | --- |
