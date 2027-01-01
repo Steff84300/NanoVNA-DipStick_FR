@@ -1,6 +1,6 @@
 # NanoVNA DipStick H4 — version française
 
-**Version française non officielle v2.01-FR.1** — traduction de l'interface : **F4NSE et IA**.
+**Version française non officielle v2.01-FR.2** — traduction de l'interface : **F4NSE et IA**.
 
 Cette adaptation francophone de [Dude Tested DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) est destinée au **NanoVNA-H4, écran 4 pouces, STM32F303**. La base du firmware est DT-2.01 ; les fonctions de mesure et les plages de fréquences sont celles du projet d'origine. Le texte de la signature indique la date de modification retenue, le 30/12/2026.
 
@@ -12,21 +12,22 @@ Les fichiers de cette adaptation sont disponibles sur la page [Releases du dép�
 
 | Fichier | Description |
 | --- | --- |
-| `NanoVNA-H4-DipStick-v2.01-FR.1.dfu` | Firmware H4 complet au format DfuSe |
-| `SHA256SUMS.txt` | Empreinte de contrôle du téléchargement |
+| [`NanoVNA-H4-DipStick-v2.01-FR.2.dfu`](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/NanoVNA-H4-DipStick-v2.01-FR.2.dfu) | Firmware H4 complet au format DfuSe |
+| [`NanoVNA-H4-DipStick-v2.01-FR.2-Flasher-Windows-x64.zip`](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/NanoVNA-H4-DipStick-v2.01-FR.2-Flasher-Windows-x64.zip) | Installateur de flashage Windows 10/11 x64 avec DFU inclus |
+| [`SHA256SUMS.txt`](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/SHA256SUMS.txt) | Empreinte de contrôle du DFU et du package Windows |
 
-Le firmware de cette version a été construit le 01/01/2027 à partir du commit de code français `7511076` (avant ajout des documents de publication).
+Le firmware de cette version a été construit le 01/01/2027 à 15h34 à partir du commit français [`3a86902`](https://github.com/Steff84300/NanoVNA-DipStick_FR/tree/3a869020a5428ca69bb7a33e925b48edc981d205) (avant actualisation de la documentation FR.2).
 
-Pour comparer l'empreinte du fichier téléchargé, sous MSYS2 ou Linux, depuis son dossier :
+Pour vérifier les fichiers téléchargés, sous MSYS2 ou Linux, depuis le dossier contenant le DFU, le ZIP Windows et SHA256SUMS.txt :
 
 ```bash
-sha256sum -c SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
-La valeur attendue est :
+Vérifier que le fichier téléchargé est bien mentionné avec « OK » dans le résultat. La valeur SHA-256 attendue pour le DFU est :
 
 ```text
-04ed39608c92ecfa6f9d6560d50ffb3967b91181b3efacadc35007f3ede346b6
+d72ceeabde8e669bd55ff73fd0b7d2efea687eab9b9dccc4ae626fb2eba3ab17
 ```
 
 Sous Windows PowerShell, on peut aussi utiliser `Get-FileHash -Algorithm SHA256` sur le fichier DFU et comparer la valeur affichée.
@@ -36,6 +37,7 @@ Sous Windows PowerShell, on peut aussi utiliser `Get-FileHash -Algorithm SHA256`
 - Test antenne, multibande, accord et courbe ROS.
 - Test câble, test coaxial, filtres, mesures mémorisées et fonctions avancées.
 - Étalonnage guidé, aides et paramètres en français, avec les accents.
+- Numéro de version française 2.01-FR.2 dans À propos.
 - Les termes usuels restent identiques à ceux de la version originale lorsqu'ils facilitent l'utilisation : OPEN, SHORT, LOAD, THRU, SCAN, TABLE, HF ALL, NO CAL, PHOSPHOR, Custom, etc.
 
 **Aperçus générés par le simulateur** (les valeurs de mesure illustrées sont des exemples) :
@@ -53,6 +55,16 @@ Lire également les [instructions H4 du projet officiel](https://github.com/HamR
 1. Vérifier le modèle H4, télécharger le DFU français et contrôler son SHA-256. Préparer une connexion USB stable avec un câble de données.
 2. Sauvegarder les étalonnages sur carte SD si la fonction est disponible et faire une sauvegarde complète du contenu de la mémoire avant la première installation. Conserver cette sauvegarde en lieu sûr ; ne pas la publier.
 3. Si DipStick est déjà installé, ouvrir **Paramètres → Mise à jour** et confirmer le passage en mode DFU. Si l'interface n'est pas accessible, maintenir la pression sur la molette lors de la mise sous tension. Un écran sombre est attendu en mode de mise à jour.
+
+### Installation simplifiée sous Windows 10/11 x64
+
+1. Télécharger le [package Windows](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/NanoVNA-H4-DipStick-v2.01-FR.2-Flasher-Windows-x64.zip) et contrôler son SHA-256.
+2. Extraire entièrement le ZIP, puis lire `LIREMOI.txt`.
+3. Après avoir passé le H4 en mode DFU, lancer `LANCER-FLASHER.cmd`.
+4. Confirmer le modèle et suivre les étapes. Le lanceur contrôle les fichiers, exige un seul périphérique DFU et une sauvegarde de 256 Kio valide avant de flasher. Il ne modifie aucun pilote. Si nécessaire, installer le pilote WinUSB pour le STM32 BOOTLOADER uniquement, selon le guide inclus.
+5. Attendre la confirmation et vérifier le numéro 2.01-FR.2 dans À propos.
+
+Ni compilation ni MSYS2 ne sont nécessaires pour ce package. `DIAGNOSTIC-SANS-FLASH.cmd` permet de vérifier ses fichiers sans écrire sur l’appareil.
 
 ### Avec dfu-util (Windows, Linux ou macOS)
 
@@ -75,17 +87,17 @@ Vérifier que la sauvegarde s'est terminée sans erreur ; si la lecture échoue,
 Écrire ensuite **le fichier français complet** :
 
 ```bash
-dfu-util -d 0483:df11 -a 0 -D NanoVNA-H4-DipStick-v2.01-FR.1.dfu
+dfu-util -d 0483:df11 -a 0 -D NanoVNA-H4-DipStick-v2.01-FR.2.dfu
 ```
 
 **Ne pas rajouter l'option `-s 0x08000000` à cette commande de flashage DFU.** Le fichier DfuSe DT-2.x contient ses propres adresses et plusieurs parties. Ne pas utiliser le fichier `H4.bin` ni effectuer d'effacement total de la puce pour installer le DFU.
 
-Sous Windows, un outil graphique compatible DfuSe peut également être utilisé s'il permet de sélectionner le DFU français complet. Vérifier le fichier sélectionné, notamment si l'outil contient par défaut un autre firmware. Aucun flasher tiers n'est fourni avec cette version.
+Sous Windows, un outil graphique compatible DfuSe peut également être utilisé s'il permet de sélectionner le DFU français complet. Vérifier le fichier sélectionné, notamment si l'outil contient par défaut un autre firmware. Le package Windows français indépendant inclut dfu-util et le lanceur graphique.
 
 ### Après le flashage
 
 - Attendre la fin de l'écriture avant de redémarrer l'appareil.
-- Dans **Paramètres → À propos**, vérifier la mention « Version française non officielle. Par F4NSE et IA, modifiée le 30/12/2026. »
+- Dans **Paramètres → À propos**, vérifier le numéro 2.01-FR.2 en haut à droite et la mention « Version française non officielle. Par F4NSE et IA, modifiée le 30/12/2026. »
 - Vérifier le réglage de la puce horloge correspondant au matériel, la région UIT et l'état de l'étalonnage. Pour des mesures précises, réaliser un étalonnage avec le kit habituel (OPEN, SHORT, LOAD ; THRU lorsque nécessaire).
 - En cas de problème, consulter le [guide H4 officiel, section dépannage](https://github.com/HamRadioDude/NanoVNA-DipStick#if-it-wont-start) ; ne jamais changer les option bytes du microcontrôleur pour tenter une réparation.
 
@@ -96,7 +108,7 @@ Le firmware a été compilé sous Windows/MSYS2 avec la chaîne ARM GNU (`arm-no
 ```bash
 git clone --recurse-submodules https://github.com/Steff84300/NanoVNA-DipStick_FR.git
 cd NanoVNA-DipStick_FR
-git checkout 7511076
+git checkout 3a869020a5428ca69bb7a33e925b48edc981d205
 git submodule update --init --recursive
 make TARGET=F303 clean && make TARGET=F303
 arm-none-eabi-size build/H4.elf

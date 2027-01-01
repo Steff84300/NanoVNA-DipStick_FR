@@ -6,7 +6,7 @@
 
 Basée sur le firmware [Dude Tested DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) de HamRadioDude et ses contributeurs.
 
-[![Version](https://img.shields.io/badge/Version-v2.01--FR.1-blue)](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/tag/v2.01-FR.1)
+[![Version](https://img.shields.io/badge/Version-v2.01--FR.2-blue)](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/tag/v2.01-FR.2)
 ![Statut](https://img.shields.io/badge/Statut-Pre--release-orange)
 ![Matériel](https://img.shields.io/badge/NanoVNA-H4-green)
 ![Langue](https://img.shields.io/badge/Langue-Français-blue)
@@ -16,12 +16,16 @@ Basée sur le firmware [Dude Tested DipStick](https://github.com/HamRadioDude/Na
 
 ## 📥 Téléchargement
 
-### Version v2.01-FR.1 — 1er janvier 2027
+### Version v2.01-FR.2 — 1er janvier 2027
 
-[**⬇️ Télécharger le firmware français (.dfu)**](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.1/NanoVNA-H4-DipStick-v2.01-FR.1.dfu)
+[**⬇️ Télécharger le package de flashage Windows 10/11 (64 bits)**](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/NanoVNA-H4-DipStick-v2.01-FR.2-Flasher-Windows-x64.zip)
 
-- [Page de téléchargement et notes de version](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/tag/v2.01-FR.1)
-- [Fichier de vérification SHA256](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.1/SHA256SUMS.txt)
+Extraire le ZIP puis lancer `LANCER-FLASHER.cmd`.
+
+[**⬇️ Télécharger le firmware français (.dfu)**](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/NanoVNA-H4-DipStick-v2.01-FR.2.dfu)
+
+- [Page de téléchargement et notes de version](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/tag/v2.01-FR.2)
+- [Fichier de vérification SHA256](https://github.com/Steff84300/NanoVNA-DipStick_FR/releases/download/v2.01-FR.2/SHA256SUMS.txt)
 
 > **Attention :** cette version est exclusivement destinée au NanoVNA-H4, écran 4 pouces, STM32F303. Elle est actuellement proposée en préversion communautaire.
 
@@ -49,6 +53,7 @@ Aperçus générés par le simulateur :
 
 - Traduction des menus, écrans et messages.
 - Gestion des accents français.
+- Numéro de version française 2.01-FR.2 visible dans Paramètres → À propos.
 - Conservation des termes techniques radioamateurs.
 - Conservation des désignations OPEN, SHORT, LOAD, SCAN, TABLE et Custom.
 - Fonctions RF et plages de fréquences d'origine conservées.

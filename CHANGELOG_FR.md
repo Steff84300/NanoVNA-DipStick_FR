@@ -1,5 +1,14 @@
 # Journal des modifications — version française
 
+## v2.01-FR.2 — 1er janvier 2027
+
+### Phase 10 — Identification du firmware
+- Ajout du numéro 2.01-FR.2 dans Paramètres → À propos, en haut à droite du titre DipStick.
+- Centralisation du numéro dans `DT_FR_VERSION`, fichier `vna_modules/dt_lang.h`.
+- Conservation de DT-2.01, des crédits, de la date de signature et des fonctions de mesure d'origine.
+- Nouveau package de flashage Windows 10/11 x64 avec DFU FR.2 et contrôle d'intégrité associé.
+- Compilation le 01/01/2027 à 15h34 à partir du commit [`3a86902`](https://github.com/Steff84300/NanoVNA-DipStick_FR/tree/3a869020a5428ca69bb7a33e925b48edc981d205) ; premier essai sur le H4 de F4NSE.
+
 ## v2.01-FR.1 — première publication communautaire
 
 Base : DipStick DT-2.01 pour le NanoVNA H4. Adaptation française par F4NSE et IA. Code final avant documentation : commit `7511076` sur `develop-fr`.
