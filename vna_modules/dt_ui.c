@@ -241,6 +241,29 @@ _Static_assert(SAVEAREA_MAX == 6, "Everything on a port needs a sixth slot");
 #define DT_CAL_EXACT(range) ((range) == DT_CAL_PRESETS)
 #endif
 
+// Translate operating mode and ITU region only for display. Keep the
+// analyzer API, preset indices, band names and stored records unchanged.
+static const char *dt_display_mode_name(int mode) {
+  const char *name = dt_mode_name(mode);
+#ifdef DT_LANG_FR
+  if (!strcmp(name, "BAND")) return DT_L_P5_MODE_BAND;
+  if (!strcmp(name, "DIGITAL")) return DT_L_P5_MODE_DIGITAL;
+#endif
+  return name;
+}
+
+static const char *dt_display_itu_name(int region) {
+#ifdef DT_LANG_FR
+  switch (region) {
+    case DT_ITU_R1: return DT_L_P5_REGION_1;
+    case DT_ITU_R3: return DT_L_P5_REGION_3;
+    default: return DT_L_P5_REGION_2;
+  }
+#else
+  return dt_itu_name(region);
+#endif
+}
+
 static const struct { const char *name, *span; uint8_t first, count; } dt_groups[] = {
   {"HF",             "160m\x83" "10m",   DT_BAND_HF_FIRST,   DT_BAND_VU_FIRST - DT_BAND_HF_FIRST},
   {"VHF / UHF",      "6m\x83" "23cm",    DT_BAND_VU_FIRST,   DT_BAND_LORA_FIRST - DT_BAND_VU_FIRST},
@@ -405,8 +428,7 @@ static const char *dt_slot_name(int slot) {
   const properties_t *p = get_properties(slot);
   if (p && p->_reserved == DT_CAL_IMPORTED) return DT_L_P3_IMPORTED;
   if (p && p->_reserved == DT_CAL_FROM_SD) return DT_L_P3_FROM_SD;
-  memcpy(buf, "SLOT ", 5);
-  dt_fmt_uint(buf + 5, slot);
+  dt_fmt_uint(dt_cat(buf, DT_L_P5_SLOT_PREFIX), slot);
   return buf;
 }
 
@@ -704,7 +726,7 @@ static int dt_saved_add(void) {
 
 // "1.20 · 14.050" for a record (MHz, like the multi-band scan)
 static void dt_saved_text(char *t, const dt_saved_t *r) {
-  if (r->swr100 >= 999) { strcpy(t, "HIGH"); return; }
+  if (r->swr100 >= 999) { strcpy(t, DT_L_P2_HIGH); return; }
   char *p = dt_fmt_fixed(t, r->swr100 / 100.0f, 2);
   *p++ = ' '; *p++ = '\x80'; *p++ = ' ';
   dt_fmt_fixed(p, r->f_dip / 1e6f, r->f_dip >= 100000000 ? 2 : 3);
@@ -951,7 +973,7 @@ static void dt_build_model(void) {
 #endif
     M.f0 = frequency0; M.f1 = frequency1;
     M.target = dt_target_freq ? dt_target_freq : get_sweep_frequency(ST_CENTER);
-    M.mode = dt_band >= 0 ? dt_mode_name(dt_mode) : NULL;
+    M.mode = dt_band >= 0 ? dt_display_mode_name(dt_mode) : NULL;
     if (dt_band >= 0) { M.band_lo = dt_band_lo(dt_band); M.band_hi = dt_band_hi(dt_band); }
     if (U.have) {
       M.flags = U.res.flags; M.swr = U.res.swr; M.r = U.res.r; M.x = U.res.x;
@@ -1218,7 +1240,7 @@ static void dt_build_model(void) {
     { static const char *const ant[DT_ANT_COUNT] = {"Off", "Dipole / V", "Vertical 1/4", "End-fed 1/2", "Loop"};
       M.items[S_ANT].label = DT_L_ANT_TRIM;         M.items[S_ANT].value = ant[dt_ant()]; }
 #endif
-    M.items[S_ITU].label = DT_L_ITU;            M.items[S_ITU].value = dt_itu_name(dt_itu);
+    M.items[S_ITU].label = DT_L_ITU;            M.items[S_ITU].value = dt_display_itu_name(dt_itu);
     { static const char *const gen[3] = {"Si5351", "MS5351", "SWC5351"};
       M.items[S_GEN].label = DT_L_GEN;      M.items[S_GEN].value = gen[config._band_mode < 3 ? config._band_mode : 0]; }
     M.items[S_DFU].label = DT_L_DFU;       M.items[S_DFU].value = U.dfu_armed ? DT_L_PRESS_AGAIN : DT_L_DFU_MODE;
@@ -1289,7 +1311,7 @@ static void dt_build_model(void) {
       if (!(M.flags & DTM_OPEN) && !M.uncal && M.cal != 2) M.stars = dt_stars(U.tune_swr);
     }
     dt_set_keys("MENU", DT_L_P2_STEP, "\x81", "+");
-    M.keys[4] = "FREQ";
+    M.keys[4] = DT_L_P5_FREQ;
     break;
   case V_CHART: {
     static const char *const titles[DT_CHART_COUNT] = {DT_L_P2_SWR_CHART, DT_L_P2_SMITH_CHART, DT_L_P2_R_JX_CHART};

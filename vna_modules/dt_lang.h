@@ -1,4 +1,4 @@
-/* NanoVNA DipStick FR - F4NSE, phases 1-4.
+/* NanoVNA DipStick FR - F4NSE, phases 1-5.
  * English strings retained from the original GPL-3.0-or-later firmware.
  * French localization distributed under the same license.
  * Only H4 uses French by default; define DT_LANG_EN to build English.
@@ -48,7 +48,7 @@
 #define DT_L_SETTINGS DT_LANG_TEXT("Settings", "Paramètres")
 #define DT_L_MAIN_TITLE DT_LANG_TEXT("MAIN MENU", "MENU PRINCIPAL")
 #define DT_L_ONE_FREQ DT_LANG_TEXT("one freq", "1 fréq.")
-#define DT_L_CUSTOM DT_LANG_TEXT("Custom", "Perso.")
+#define DT_L_CUSTOM DT_LANG_TEXT("Custom", "Custom")
 #define DT_L_SAVED_SUFFIX DT_LANG_TEXT(" saved", " sauv.")
 #define DT_L_NONE DT_LANG_TEXT("none", "aucune")
 #define DT_L_CHARTS_COAX DT_LANG_TEXT("charts, coax", "courbes, coax")
@@ -171,7 +171,7 @@
 #define DT_L_P2_CUSTOM_VF DT_LANG_TEXT("CUSTOM VF", "VF PERSONNALISÉ")
 #define DT_L_P2_CABLE_CHECK DT_LANG_TEXT("CABLE CHECK", "TEST CÂBLE")
 #define DT_L_P2_CANCEL DT_LANG_TEXT("CANCEL", "ANNULER")
-#define DT_L_P2_CUSTOM DT_LANG_TEXT("CUSTOM", "PERSO.")
+#define DT_L_P2_CUSTOM DT_LANG_TEXT("CUSTOM", "CUSTOM")
 #define DT_L_P2_COAX_TEST DT_LANG_TEXT("COAX TEST", "TEST COAXIAL")
 #define DT_L_P2_NO_READING_CALIBRATE_HF_ALL_BANDS_FIRST_AND_V DT_LANG_TEXT("No reading: calibrate HF all bands first (and VHF/UHF for short cables).", "Pas de mesure : étalonner HF toutes bandes (et VHF/UHF pour les câbles courts).")
 #define DT_L_P2_MOST_OF_THE_SIGNAL_IS_SOAKED_UP_AT_THE_FAR_EN DT_LANG_TEXT("Most of the signal is soaked up at the far end: take the antenna or load off.", "Signal absorbé au bout du câble : retirer l'antenne ou la charge.")
@@ -208,7 +208,7 @@
 #define DT_L_P2_TOO_HIGH_FOR_THIS_UNIT DT_LANG_TEXT("Too high for this unit", "Fréq. trop haute")
 #define DT_L_P2_TOO_HIGH_FOR_THE_H4 DT_LANG_TEXT("Too high for the H4", "Trop haut pour le H4")
 #define DT_L_P2_OUTSIDE_THIS_BAND_S_SWEEP DT_LANG_TEXT("Outside this band's sweep", "Hors du balayage")
-#define DT_L_P2_OTHER_SERVICES DT_LANG_TEXT("Other services", "Autres")
+#define DT_L_P2_OTHER_SERVICES DT_LANG_TEXT("Other services", "Autres services")
 #define DT_L_P2_SWR_AT_TARGET DT_LANG_TEXT("SWR AT TARGET", "ROS À LA CIBLE")
 #define DT_L_P2_SWEEPING DT_LANG_TEXT("Sweeping...", "Balayage...")
 #define DT_L_P2_NO_LOAD DT_LANG_TEXT("No load", "Sans charge")
@@ -327,7 +327,7 @@
 #define DT_L_P2_NEEDS_A_CALIBRATION_FIRST_CALIBRATE_HF_ALL_BA DT_LANG_TEXT("Needs a calibration first: Calibrate > HF all bands (and VHF/UHF for short cables and 146 MHz loss).", "Étalonner HF toutes bandes (et VHF/UHF pour câble court et pertes à 146 MHz).")
 #define DT_L_P2_MOST_OF_THE_SIGNAL_IS_SOAKED_UP_AT_THE_FAR_EN_2 DT_LANG_TEXT("Most of the signal is soaked up at the far end: an antenna or load is still connected. Disconnect it and measure again.", "Signal absorbé au bout : une antenne ou charge est encore branchée. La retirer puis MESURER.")
 #define DT_L_P2_LONGER_THAN_THIS_SWEEP_CAN_FOLLOW_TRY_AGAIN_V DT_LANG_TEXT("Longer than this sweep can follow. Try again: very long runs may need to be checked in sections.", "Câble trop long pour ce balayage. Réessayer ; mesurer les longs câbles par sections.")
-#define DT_L_P2_CONNECT_THE_CABLE_TO_PORT_1_AND_LEAVE_THE_FAR DT_LANG_TEXT("Connect the cable to PORT 1 and leave the far end open (nothing on it). Press COAX, tap a cable or press CUSTOM, then press MEASURE.", "Câble sur PORT 1, bout libre (ouvert). COAX : choisir un câble ou PERSO., puis MESURER.")
+#define DT_L_P2_CONNECT_THE_CABLE_TO_PORT_1_AND_LEAVE_THE_FAR DT_LANG_TEXT("Connect the cable to PORT 1 and leave the far end open (nothing on it). Press COAX, tap a cable or press CUSTOM, then press MEASURE.", "Câble sur PORT 1, bout libre (ouvert). COAX : choisir un câble ou CUSTOM, puis MESURER.")
 #define DT_L_P2_THE_FAR_END_READS_AS_A_SHORT_IF_IT_SHOULD_BE_ DT_LANG_TEXT("The far end reads as a short. If it should be open, there is a short (or crushed spot) at this distance.", "Court-circuit détecté. Si le bout est ouvert, court-circuit ou écrasement à cette distance.")
 #define DT_L_P2_LENGTH_USES_THE_COAX_TYPE_S_VELOCITY_FACTOR_L DT_LANG_TEXT("Length uses the coax type's velocity factor. Loss is one way, through the whole cable. TABLE: loss on every band.", "Longueur calculée avec le VF du coax. Pertes sur un aller. TABLE : pertes par bande.")
 #define DT_L_P2_TYPE_IT_THEN_PRESS_KHZ_OR_MHZ DT_LANG_TEXT("Type it, then press kHz or MHz", "Saisir puis presser kHz ou MHz")
@@ -364,7 +364,7 @@
 
 /* Phase 3 - calibration wizard, help pages and about screen. */
 #define DT_L_P3_ANTENNA_CHECK_NTHE_BIG_NUMBER_IS_THE_SWR_AT_YOUR_ DT_LANG_TEXT("#ANTENNA CHECK\nThe big number is the SWR at your TARGET, rated GOOD / OK / HIGH and with up to five squares. BEST SWR is the lowest point of the sweep and where it is.\n", "#TEST ANTENNE\nLe grand chiffre est le ROS à la CIBLE (BON, OK, ÉLEVÉ, 5 carrés maxi). ROS MINI indique le minimum du balayage et sa fréquence.\n")
-#define DT_L_P3_TARGET_AND_MODE_NMODE_IS_WHAT_YOU_LL_USE_THE_BAND DT_LANG_TEXT("#TARGET AND MODE\nMODE is what you'll use the band for (CW, DIGITAL, SSB, AM, FM). TARGET moves to the middle of that part of the band plan for your ITU region (Settings).\n", "#CIBLE ET MODE\nMODE choisit CW, DIGITAL, SSB, AM ou FM. La CIBLE se place au milieu du segment de bande pour ta région UIT (Paramètres).\n")
+#define DT_L_P3_TARGET_AND_MODE_NMODE_IS_WHAT_YOU_LL_USE_THE_BAND DT_LANG_TEXT("#TARGET AND MODE\nMODE is what you'll use the band for (CW, DIGITAL, SSB, AM, FM). TARGET moves to the middle of that part of the band plan for your ITU region (Settings).\n", "#CIBLE ET MODE\nMODE choisit BANDE, CW, NUMÉRIQUE, SSB, AM ou FM. La CIBLE se place au milieu du segment de bande pour ta région UIT (Paramètres).\n")
 #define DT_L_P3_PUSH_THE_JOG_OR_TAP_MODE_FOR_THE_NEXT_MODE_ROLL_T DT_LANG_TEXT("Push the jog or tap MODE for the next mode. Roll the jog to nudge the TARGET, or tap it to type any frequency, in this band or not. RESET puts it back.\n", "Appui molette ou MODE : mode suivant. Tourner pour ajuster la CIBLE, la toucher pour saisir une fréquence, même hors bande. RAZ : cible du mode.\n")
 #define DT_L_P3_PUSH_THE_JOG_OR_TAP_MODE_FOR_THE_NEXT_MODE_ROLL_T_2 DT_LANG_TEXT("Push the jog or tap MODE for the next mode. Roll the jog to nudge the TARGET, or tap it to type an exact frequency; RESET there puts it back.\n", "Appui molette ou MODE : mode suivant. Tourner pour ajuster la CIBLE, la toucher pour saisir une fréquence. RAZ : cible du mode.\n")
 #define DT_L_P3_TRIMMING_NSHORTEN_THE_DIP_IS_BELOW_YOUR_TARGET_SO DT_LANG_TEXT("#TRIMMING\nSHORTEN: the dip is below your target, so the antenna is too long. LENGTHEN: it is too short.\n", "#RÉGLAGE\nRACCOURCIR : mini sous cible, antenne trop longue. ALLONGER : antenne trop courte.\n")
@@ -376,7 +376,7 @@
 #define DT_L_P3_TUNE_MODE_NONE_FREQUENCY_MEASURED_LIVE_FOR_ADJUST DT_LANG_TEXT("#TUNE MODE\nOne frequency, measured live: for adjusting a tuner, a matching network or a whip while you watch.\n", "#ACCORD\nUne fréquence mesurée en direct pour régler un accordeur, une adaptation ou une antenne.\n")
 #define DT_L_P3_FREQ_OR_TAP_THE_FREQUENCY_TO_TYPE_ONE_IN_THE_JOG_ DT_LANG_TEXT("FREQ (or tap the frequency) to type one in. The jog and ", "FRÉQ (ou toucher la fréquence) pour la saisir. Molette et ")
 #define DT_L_P3_MOVE_IT_BY_THE_STEP_THE_WHITE_LINE_ON_THE_METER_I DT_LANG_TEXT(" / + move it by the STEP. The white line on the meter is the best SWR seen since you arrived.", " / + : ajuster par PAS. Le trait blanc du ROS-mètre indique le meilleur ROS depuis l'ouverture.")
-#define DT_L_P3_CABLE_CHECK_NCONNECT_THE_COAX_TO_PORT_1_WITH_THE_ DT_LANG_TEXT("#CABLE CHECK\nConnect the coax to PORT 1 with the far end open (nothing on it). Press COAX, tap a cable or press CUSTOM, then press MEASURE.\n", "#TEST CÂBLE\nRelier le coax au PORT 1, bout libre (ouvert). COAX : choisir un type ou PERSO., puis MESURER.\n")
+#define DT_L_P3_CABLE_CHECK_NCONNECT_THE_COAX_TO_PORT_1_WITH_THE_ DT_LANG_TEXT("#CABLE CHECK\nConnect the coax to PORT 1 with the far end open (nothing on it). Press COAX, tap a cable or press CUSTOM, then press MEASURE.\n", "#TEST CÂBLE\nRelier le coax au PORT 1, bout libre (ouvert). COAX : choisir un type ou CUSTOM, puis MESURER.\n")
 #define DT_L_P3_LENGTH_COMES_FROM_THE_COAX_S_VELOCITY_FACTOR_SO_T DT_LANG_TEXT("Length comes from the coax's velocity factor, so the right type matters.\n", "La longueur dépend du VF : bien choisir le type de coax.\n")
 #define DT_L_P3_LOSS_IS_ONE_WAY_THROUGH_THE_WHOLE_RUN_ON_THE_BAND DT_LANG_TEXT("Loss is one way through the whole run: on the band you last used, and for every band under TABLE. The LoRa rows need a LoRa / 33cm calibration.\n", "Pertes sur un aller, pour la dernière bande utilisée et toutes les bandes dans TABLE. LoRa requiert un étalonnage LoRa / 33cm.\n")
 #define DT_L_P3_IF_THE_FAR_END_READS_AS_A_SHORT_THE_LENGTH_SHOWN_ DT_LANG_TEXT("If the far end reads as a SHORT, the length shown is the distance to it: look for a short or a crushed spot there.", "Si le bout est mesuré en court-circuit, la longueur est sa distance : chercher court-circuit ou écrasement.")
@@ -384,7 +384,7 @@
 #define DT_L_P3_IT_SAYS_WHAT_KIND_OF_FILTER_IT_IS_HOW_MUCH_IT_LOS DT_LANG_TEXT("It says what kind of filter it is, how much it loses on your band, where it passes (down 3 dB at the edges) and what it does at half, twice and three times your frequency.\n", "Type de filtre, pertes sur la bande, bande passante (bords à -3 dB), rejet à la moitié, au double et au triple de la fréquence.\n")
 #define DT_L_P3_CHART_SHOWS_THE_WHOLE_CURVE_N DT_LANG_TEXT("CHART shows the whole curve.\n", "COURBE affiche la courbe complète.\n")
 #define DT_L_P3_THRU_NTHE_PORTS_MUST_BE_CALIBRATED_TOGETHER_ONCE_ DT_LANG_TEXT("#THRU\nThe ports must be calibrated together once: join PORT 1 to PORT 2 with the cables you will use, without the filter. THRU asks for it.", "#THRU\nÉtalonner les deux ports ensemble : relier PORT 1 et PORT 2 avec les câbles utilisés, sans filtre. Appuyer sur THRU.")
-#define DT_L_P3_CHOKE_CHECK_NHOW_MUCH_A_COMMON_MODE_CHOKE_BLOCKS_ DT_LANG_TEXT("#CHOKE CHECK\nHow much a common-mode choke blocks on each band, 160m to 10m on HF ALL and 6m and 2m on VHF/UHF. More dB down is better: 30 dB is about 3 k", "#TEST CHOKE\nRejet du mode commun, 160m à 10m (HF TOUTES), 6m et 2m (VHF/UHF). Plus d'atténuation = mieux. 30 dB : env. 3 k")
+#define DT_L_P3_CHOKE_CHECK_NHOW_MUCH_A_COMMON_MODE_CHOKE_BLOCKS_ DT_LANG_TEXT("#CHOKE CHECK\nHow much a common-mode choke blocks on each band, 160m to 10m on HF ALL and 6m and 2m on VHF/UHF. More dB down is better: 30 dB is about 3 k", "#TEST CHOKE\nRejet du mode commun, 160m à 10m (HF ALL), 6m et 2m (VHF/UHF). Plus d'atténuation = mieux. 30 dB : env. 3 k")
 #define DT_L_P3_A_GOOD_CHOKE_N DT_LANG_TEXT(", a good choke.\n", ", bon choke.\n")
 #define DT_L_P3_CONNECTING_IT_NTHE_SIGNAL_MUST_GO_THROUGH_THE_SHI DT_LANG_TEXT("#CONNECTING IT\nThe signal must go through the SHIELD, not the inside of the coax. Join the shield at one end of the choke to the center pin of PORT 1, and the shield at the other end to the center pin of PORT 2.\n", "#BRANCHEMENT\nLe signal doit passer par le BLINDAGE, pas l'âme. Relier le blindage à chaque bout du choke à la broche centrale du port correspondant (PORT 1 et PORT 2).\n")
 #define DT_L_P3_TWO_SHORT_CLIP_LEADS_WILL_DO_FOR_A_CHOKE_WOUND_WI DT_LANG_TEXT("Two short clip leads will do. For a choke wound with two wires, join both wires together at each end.\n", "Utiliser deux fils courts à pinces. Pour un choke à deux fils, les relier ensemble à chaque extrémité.\n")
@@ -407,7 +407,7 @@
 #define DT_L_P3_ONE_RANGE_IS_KEPT_ALSO_WHEN_THE_UNIT_IS_OFF_IN_AN DT_LANG_TEXT("One range is kept, also when the unit is off. In Antenna Check the arrows step to the amateur band above or below it.", "Une plage est gardée même hors tension. Dans Test antenne, flèches : bande amateur au-dessus ou au-dessous.")
 #define DT_L_P3_CALIBRATE DT_LANG_TEXT("CALIBRATE", "ÉTALONNAGE")
 #define DT_L_P3_HF_ALL_BANDS DT_LANG_TEXT("HF all bands", "HF toutes bandes")
-#define DT_L_P3_HF_ALL DT_LANG_TEXT("HF ALL", "HF TOUTES")
+#define DT_L_P3_HF_ALL DT_LANG_TEXT("HF ALL", "HF ALL")
 #define DT_L_P3_EVERYTHING DT_LANG_TEXT("EVERYTHING", "TOUT")
 #define DT_L_P3_EVERYTHING_2 DT_LANG_TEXT("Everything", "Tout (approx.)")
 #define DT_L_P3_THIS_BAND_ONLY DT_LANG_TEXT("This band only", "Bande seule")
@@ -506,3 +506,20 @@
 #define DT_L_P3_OSL_SUMMARY DT_LANG_TEXT("open, short, load ", "OPEN, SHORT, LOAD ")
 #define DT_L_P3_THRU_SUMMARY DT_LANG_TEXT(" THRU to PORT 2", " THRU PORT 2")
 #define DT_L_P3_OSL_SUMMARY_SUFFIX DT_LANG_TEXT(" open, short, load", " OPEN, SHORT, LOAD")
+
+// Phase 5: residual visible labels, kept separate from shell commands,
+// persisted names, band tables and international RF notation.
+#define DT_L_P5_REGION_1 DT_LANG_TEXT("Region 1", "Région 1")
+#define DT_L_P5_REGION_2 DT_LANG_TEXT("Region 2", "Région 2")
+#define DT_L_P5_REGION_3 DT_LANG_TEXT("Region 3", "Région 3")
+#define DT_L_P5_MODE_BAND DT_LANG_TEXT("BAND", "BANDE")
+#define DT_L_P5_MODE_DIGITAL DT_LANG_TEXT("DIGITAL", "NUMÉRIQUE")
+#define DT_L_P5_NIGHT DT_LANG_TEXT("NIGHT", "NUIT")
+#define DT_L_P5_DAY DT_LANG_TEXT("DAY", "JOUR")
+#define DT_L_P5_SLOT_PREFIX DT_LANG_TEXT("SLOT ", "MÉM. ")
+#define DT_L_P5_FREQ DT_LANG_TEXT("FREQ", "FRÉQ")
+#define DT_L_P5_IMPEDANCE DT_LANG_TEXT("IMPEDANCE", "IMPÉDANCE")
+#define DT_L_P5_IMPEDANCE_Z0 DT_LANG_TEXT("IMPEDANCE (Z0)", "IMPÉDANCE (Z0)")
+#define DT_L_P5_RESONANT DT_LANG_TEXT("resonant", "résonance")
+#define DT_L_P5_BY_DUDE DT_LANG_TEXT("by Dude Tested and Friends", "par Dude Tested et ses amis")
+#define DT_L_P5_DUDE_APPROVED DT_LANG_TEXT("DUDE APPROVED", "VALIDÉ PAR DUDE")

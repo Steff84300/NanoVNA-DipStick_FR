@@ -18,12 +18,12 @@ const dt_theme_t dt_themes[DT_THEME_COUNT] = {
     DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(255,208,0),   DT_RGB(255,208,0),
     DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(255,208,0),   DT_RGB(23,21,10),
     DT_RGB(47,122,85) },
-  { "NIGHT",
+  { DT_L_P5_NIGHT,
     DT_RGB(0,0,0),       DT_RGB(22,4,4),     DT_RGB(200,70,58),   DT_RGB(255,90,74),   DT_RGB(122,42,34),
     DT_RGB(166,58,48),   DT_RGB(74,20,16),   DT_RGB(34,8,6),      DT_RGB(200,40,28),   DT_RGB(255,106,85),
     DT_RGB(0,0,0),       DT_RGB(255,138,112),DT_RGB(255,106,85),  DT_RGB(255,90,74),   DT_RGB(20,3,2),
     DT_RGB(90,26,20) },
-  { "DAY",
+  { DT_L_P5_DAY,
     DT_RGB(255,255,255), DT_RGB(241,238,228),DT_RGB(26,26,26),    DT_RGB(0,0,0),       DT_RGB(94,94,94),
     DT_RGB(42,42,42),    DT_RGB(138,138,138),DT_RGB(214,210,198), DT_RGB(20,70,184),   DT_RGB(20,70,184),
     DT_RGB(255,255,255), DT_RGB(11,122,59),  DT_RGB(184,80,0),    DT_RGB(20,70,184),   DT_RGB(227,234,248),
@@ -825,12 +825,12 @@ static void build_tune(const dt_model_t *m) {
     p = dt_fmt_fixed(p, m->x < 0 ? -m->x : m->x, 1);
     cat(p, " " OHM);
   }
-  row(y, rh, "IMPEDANCE", ok ? dt_strdup(b1) : "-", T->text); y += rh;
+  row(y, rh, DT_L_P5_IMPEDANCE, ok ? dt_strdup(b1) : "-", T->text); y += rh;
 #if !DT_SMALL        // 2.8": dropped, no room
   const char *lc_label = DT_L_P2_SERIES_L_C;
   if (ok) {
     float w = 6.2831853f * (float)m->tune_f, ax = m->x < 0 ? -m->x : m->x;
-    if (ax < 0.5f) strcpy(b1, "resonant");
+    if (ax < 0.5f) strcpy(b1, DT_L_P5_RESONANT);
     else if (m->x > 0) {                               // inductive
       float l = m->x / w * 1e9f; lc_label = DT_L_P2_SERIES_L;
       char *p = dt_fmt_fixed(b1, l >= 1000.0f ? l / 1000.0f : l, l >= 1000.0f ? 2 : 0); cat(p, l >= 1000.0f ? " uH" : " nH");
@@ -1252,7 +1252,7 @@ static void build_about(const dt_model_t *m) {
   dt_rect(18, 32, 44, 44, T->accent);
   dt_text(40, 42, &dt_font_big, T->on_accent, DT_CENTER, "DT");
   dt_text(74, 30, &dt_font_title, T->strong, DT_LEFT, "DipStick");
-  dt_text(74, 57, &dt_font_small, T->accent_text, DT_LEFT, "by Dude Tested and Friends");   // small: smallb would add 3 KB
+  dt_text(74, 57, &dt_font_small, T->accent_text, DT_LEFT, DT_L_P5_BY_DUDE);   // small: smallb would add 3 KB
   dt_text(74, 71, &dt_font_small, T->muted, DT_LEFT, m->version ? m->version : "");
   int y = 88;
 #else
@@ -1269,7 +1269,7 @@ static void build_about(const dt_model_t *m) {
 #ifndef DT_V2
   if (m->build) dt_text(DT_W - 14, 73, &dt_font_small, T->muted, DT_RIGHT, m->build);
 #endif
-  dt_text(92, 87, &dt_font_body, T->text, DT_LEFT, "by Dude Tested and Friends");
+  dt_text(92, 87, &dt_font_body, T->text, DT_LEFT, DT_L_P5_BY_DUDE);
   dt_text(92, 104, &dt_font_small, T->muted, DT_LEFT, m->version ? m->version : "");
   int y = 120;
 #endif
@@ -1307,7 +1307,7 @@ static void build_about(const dt_model_t *m) {
     dt_rect(sx, sy, sw, sh, T->bg);
     dt_frame(sx, sy, sw, sh, 3, T->accent);
     dt_frame(sx + 6, sy + 6, sw - 12, sh - 12, 1, T->accent);
-    dt_text(DT_W / 2, sy + (sh - dt_font_big.height) / 2, &dt_font_big, T->accent_text, DT_CENTER, "DUDE APPROVED");
+    dt_text(DT_W / 2, sy + (sh - dt_font_big.height) / 2, &dt_font_big, T->accent_text, DT_CENTER, DT_L_P5_DUDE_APPROVED);
   }
   soft_keys(m);
 }
@@ -2156,7 +2156,7 @@ static void build_coaxt(const dt_model_t *m) {
   }
   // Results
   highlight(y, h, T->accent);
-  dt_text(18, y + 8, &dt_font_small, T->muted, DT_LEFT, "IMPEDANCE (Z0)");
+  dt_text(18, y + 8, &dt_font_small, T->muted, DT_LEFT, DT_L_P5_IMPEDANCE_Z0);
   if (m->cx_z0 > 0) {
     dt_fmt_fixed(b1, m->cx_z0, m->cx_z0 < 100 ? 1 : 0);
     int w = dt_text_width(&dt_font_huge, b1);
