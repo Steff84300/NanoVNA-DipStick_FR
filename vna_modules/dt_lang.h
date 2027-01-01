@@ -523,3 +523,9 @@
 #define DT_L_P5_RESONANT DT_LANG_TEXT("resonant", "résonance")
 #define DT_L_P5_BY_DUDE DT_LANG_TEXT("by Dude Tested and Friends", "par Dude Tested et ses amis")
 #define DT_L_P5_DUDE_APPROVED DT_LANG_TEXT("DUDE APPROVED", "VALIDÉ PAR DUDE")
+
+// Unofficial French localization credits (H4 only).
+#ifdef DT_LANG_FR
+#define DT_L_FR_UNOFFICIAL "Version française non officielle."
+#define DT_L_FR_CREDIT "Par F4NSE, modifiée le 30/12/2026."
+#endif

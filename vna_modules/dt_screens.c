@@ -1275,6 +1275,12 @@ static void build_about(const dt_model_t *m) {
 #endif
   dt_hline(0, y, DT_W, 1, T->border);
   y += 10;
+#if defined(DT_LANG_FR) && !defined(DT_V2)
+  dt_text(DT_W / 2, y, &dt_font_body, T->accent_text, DT_CENTER, DT_L_FR_UNOFFICIAL);
+  y += 18;
+  dt_text(DT_W / 2, y, &dt_font_body, T->text, DT_CENTER, DT_L_FR_CREDIT);
+  y += 24;
+#endif
   y += wrap(18, y, DT_W - 36, &dt_font_body, T->para,
 #if defined(DT_DEEPVNA)
             "Free and open source (GPL). Experimental build of the NanoVNA-F V2 port for the DeepVNA 101; DipStick was built on NanoVNA-D by DiSlord, from the original NanoVNA by edy555.", 18) + 8;
