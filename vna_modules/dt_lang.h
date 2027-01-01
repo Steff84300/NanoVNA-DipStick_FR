@@ -526,6 +526,8 @@
 
 // Unofficial French localization credits (H4 only).
 #ifdef DT_LANG_FR
+// French release identifier: update for each published FR firmware.
+#define DT_FR_VERSION "2.01-FR.2"
 #define DT_L_FR_UNOFFICIAL "Version française non officielle."
 #define DT_L_FR_CREDIT "Par F4NSE et IA, modifiée le 30/12/2026."
 #endif

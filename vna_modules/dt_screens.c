@@ -1259,6 +1259,9 @@ static void build_about(const dt_model_t *m) {
   dt_rect(18, 44, 60, 60, T->accent);
   dt_text(48, 60, &dt_font_big, T->on_accent, DT_CENTER, "DT");
   dt_text(92, 42, &dt_font_title, T->strong, DT_LEFT, "DipStick");
+#if defined(DT_LANG_FR) && !defined(DT_V2)
+  dt_text(DT_W - 14, 50, &dt_font_bodyb, T->accent_text, DT_RIGHT, DT_FR_VERSION);
+#endif
 #ifdef DT_V2
   dt_text(92, 73, &dt_font_smallb, T->accent_text, DT_LEFT, DT_L_P3_COMMUNITY_BUILT);    // for everyone who tests, reports and sends code
 #else
