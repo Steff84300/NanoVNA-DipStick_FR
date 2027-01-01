@@ -187,7 +187,7 @@ static void dt_itu_store(int r) {
 
 typedef struct { const char *name, *span; freq_t lo, hi; uint8_t slot; } dt_calrange_t;
 static const dt_calrange_t dt_cal_ranges[] = {
-  {"HF ALL",    "1.5\x83" "31 MHz",    1500000,   31000000, 0},
+  {DT_L_P3_HF_ALL,    "1.5\x83" "31 MHz",    1500000,   31000000, 0},
   {"VHF/UHF",   "45\x83" "475 MHz",   45000000,  475000000, 1},
   {"LoRa/33cm", "800\x83" "1000 MHz", 800000000, 1000000000, 2},
 #ifdef DT_V2
@@ -225,7 +225,7 @@ _Static_assert(SAVEAREA_MAX == 6, "Everything on a port needs a sixth slot");
   // between HF and VHF/UHF, between VHF/UHF and LoRa, and for any custom range. 201 points over
   // 1 GHz are 5 MHz apart (HF ALL: 0.15 MHz), which is why the accurate ranges are not stretched
   // to meet instead. It has slot 3, which is a band's slot until this is calibrated.
-  {"EVERYTHING", "1.5\x83" "1000 MHz", 1500000, 1000000000, 3},
+  {DT_L_P3_EVERYTHING, "1.5\x83" "1000 MHz", 1500000, 1000000000, 3},
 };
 #define DT_CAL_PRESETS 4
 #define DT_CAL_WIDE    3                       // the accurate ranges, HF ALL to LoRa/33cm
@@ -395,7 +395,7 @@ static const char *dt_slot_name(int slot) {
   if (slot < 0 || slot >= SAVEAREA_MAX) return NULL;
   char *buf = name[slot];
   { const properties_t *p = get_properties(slot);
-    if (p && p->_reserved == DT_CAL_STARTER) return "STARTER"; }
+    if (p && p->_reserved == DT_CAL_STARTER) return DT_L_P2_STARTER; }
   for (int i = 0; i < DT_CAL_PRESETS; i++)
     if (dt_cal_ranges[i].slot == slot) {
       const properties_t *p = get_properties(slot);
@@ -403,8 +403,8 @@ static const char *dt_slot_name(int slot) {
         return dt_cal_ranges[i].name;
     }
   const properties_t *p = get_properties(slot);
-  if (p && p->_reserved == DT_CAL_IMPORTED) return "IMPORTED";
-  if (p && p->_reserved == DT_CAL_FROM_SD) return "FROM SD";
+  if (p && p->_reserved == DT_CAL_IMPORTED) return DT_L_P3_IMPORTED;
+  if (p && p->_reserved == DT_CAL_FROM_SD) return DT_L_P3_FROM_SD;
   memcpy(buf, "SLOT ", 5);
   dt_fmt_uint(buf + 5, slot);
   return buf;
@@ -427,7 +427,7 @@ static const char *dt_cal_label(int slot, int b) {
   const properties_t *p = get_properties(slot);
   freq_t lo, hi;
   dt_view_range(b, &lo, &hi);
-  return p && n[0] == 'S' && n[1] == 'L' && p->_cal_frequency0 == lo && p->_cal_frequency1 == hi ? "BAND ONLY" : n;
+  return p && n[0] == 'S' && n[1] == 'L' && p->_cal_frequency0 == lo && p->_cal_frequency1 == hi ? DT_L_P2_BAND_ONLY : n;
 }
 #else
 #define dt_cal_label(slot, b) dt_slot_name(slot)
@@ -762,59 +762,59 @@ static const char *dt_help_text(uint8_t view) {
                           DT_L_HELP_MENU_FIRST;
 #endif
   // (a paragraph must stay under 200 characters, and a page must fit above the keys: the simulator checks both)
-  case V_CHECK:    return "#ANTENNA CHECK\nThe big number is the SWR at your TARGET, rated GOOD / OK / HIGH and with up to five squares. BEST SWR is the lowest point of the sweep and where it is.\n"
-                          "#TARGET AND MODE\nMODE is what you'll use the band for (CW, DIGITAL, SSB, AM, FM). TARGET moves to the middle of that part of the band plan for your ITU region (Settings).\n"
+  case V_CHECK:    return DT_L_P3_ANTENNA_CHECK_NTHE_BIG_NUMBER_IS_THE_SWR_AT_YOUR_
+                          DT_L_P3_TARGET_AND_MODE_NMODE_IS_WHAT_YOU_LL_USE_THE_BAND
 #ifdef DT_CUSTOM_RANGE
-                          "Push the jog or tap MODE for the next mode. Roll the jog to nudge the TARGET, or tap it to type any frequency, in this band or not. RESET puts it back.\n"
+                          DT_L_P3_PUSH_THE_JOG_OR_TAP_MODE_FOR_THE_NEXT_MODE_ROLL_T
 #else
-                          "Push the jog or tap MODE for the next mode. Roll the jog to nudge the TARGET, or tap it to type an exact frequency; RESET there puts it back.\n"
+                          DT_L_P3_PUSH_THE_JOG_OR_TAP_MODE_FOR_THE_NEXT_MODE_ROLL_T_2
 #endif
-                          "#TRIMMING\nSHORTEN: the dip is below your target, so the antenna is too long. LENGTHEN: it is too short.\n"
-                          "#KEYS\nThe arrows step bands, BAND opens the list, SAVE keeps the result to compare later.";
-  case V_MULTI:    return "#MULTI-BAND SCAN\nSweeps every band of a group, one at a time, and shows the best SWR and its frequency in each. Good for fan dipoles, EFHWs and verticals.\nGROUP picks HF, VHF/UHF, LoRa or other services. Select a band to open it in Antenna Check.";
-  case V_COAXT:    return "#COAX TEST\nMeasures a cable's impedance (Z0) and, if you know its real length, its velocity factor (VF). Handy for unmarked coax and home-made lines.\n"
-                          "Measure with the far end open, then shorted: Z0 = square root of (Z open x Z short), so it needs no length or VF. Needs the HF calibration (and VHF/UHF for short cables).\n"
-                          "USE VF saves the measured VF as Cable Check's custom VF.";
-  case V_TUNE:     return "#TUNE MODE\nOne frequency, measured live: for adjusting a tuner, a matching network or a whip while you watch.\n"
-                          "FREQ (or tap the frequency) to type one in. The jog and " MINUS " / + move it by the STEP. The white line on the meter is the best SWR seen since you arrived.";
-  case V_CABLE:    return "#CABLE CHECK\nConnect the coax to PORT 1 with the far end open (nothing on it). Press COAX, tap a cable or press CUSTOM, then press MEASURE.\n"
-                          "Length comes from the coax's velocity factor, so the right type matters.\n"
-                          "Loss is one way through the whole run: on the band you last used, and for every band under TABLE. The LoRa rows need a LoRa / 33cm calibration.\n"
-                          "If the far end reads as a SHORT, the length shown is the distance to it: look for a short or a crushed spot there.";
+                          DT_L_P3_TRIMMING_NSHORTEN_THE_DIP_IS_BELOW_YOUR_TARGET_SO
+                          DT_L_P3_KEYS_NTHE_ARROWS_STEP_BANDS_BAND_OPENS_THE_LIST_S;
+  case V_MULTI:    return DT_L_P3_MULTI_BAND_SCAN_NSWEEPS_EVERY_BAND_OF_A_GROUP_ONE;
+  case V_COAXT:    return DT_L_P3_COAX_TEST_NMEASURES_A_CABLE_S_IMPEDANCE_Z0_AND_IF
+                          DT_L_P3_MEASURE_WITH_THE_FAR_END_OPEN_THEN_SHORTED_Z0_SQU
+                          DT_L_P3_USE_VF_SAVES_THE_MEASURED_VF_AS_CABLE_CHECK_S_CUS;
+  case V_TUNE:     return DT_L_P3_TUNE_MODE_NONE_FREQUENCY_MEASURED_LIVE_FOR_ADJUST
+                          DT_L_P3_FREQ_OR_TAP_THE_FREQUENCY_TO_TYPE_ONE_IN_THE_JOG_ MINUS DT_L_P3_MOVE_IT_BY_THE_STEP_THE_WHITE_LINE_ON_THE_METER_I;
+  case V_CABLE:    return DT_L_P3_CABLE_CHECK_NCONNECT_THE_COAX_TO_PORT_1_WITH_THE_
+                          DT_L_P3_LENGTH_COMES_FROM_THE_COAX_S_VELOCITY_FACTOR_SO_T
+                          DT_L_P3_LOSS_IS_ONE_WAY_THROUGH_THE_WHOLE_RUN_ON_THE_BAND
+                          DT_L_P3_IF_THE_FAR_END_READS_AS_A_SHORT_THE_LENGTH_SHOWN_;
 #ifdef DT_S21
-  case V_FILTER:   return "#FILTER CHECK\nConnect the filter between PORT 1 and PORT 2 with two cables and press MEASURE. Pick the band the filter is for first (Antenna Check, BAND).\n"
-                          "It says what kind of filter it is, how much it loses on your band, where it passes (down 3 dB at the edges) and what it does at half, twice and three times your frequency.\n"
-                          "CHART shows the whole curve.\n"
-                          "#THRU\nThe ports must be calibrated together once: join PORT 1 to PORT 2 with the cables you will use, without the filter. THRU asks for it.";
-  case V_CHOKE:    return "#CHOKE CHECK\nHow much a common-mode choke blocks on each band, 160m to 10m on HF ALL and 6m and 2m on VHF/UHF. More dB down is better: 30 dB is about 3 k" OHM ", a good choke.\n"
-                          "#CONNECTING IT\nThe signal must go through the SHIELD, not the inside of the coax. Join the shield at one end of the choke to the center pin of PORT 1, and the shield at the other end to the center pin of PORT 2.\n"
-                          "Two short clip leads will do. For a choke wound with two wires, join both wires together at each end.\n"
+  case V_FILTER:   return DT_L_P3_FILTER_CHECK_NCONNECT_THE_FILTER_BETWEEN_PORT_1_A
+                          DT_L_P3_IT_SAYS_WHAT_KIND_OF_FILTER_IT_IS_HOW_MUCH_IT_LOS
+                          DT_L_P3_CHART_SHOWS_THE_WHOLE_CURVE_N
+                          DT_L_P3_THRU_NTHE_PORTS_MUST_BE_CALIBRATED_TOGETHER_ONCE_;
+  case V_CHOKE:    return DT_L_P3_CHOKE_CHECK_NHOW_MUCH_A_COMMON_MODE_CHOKE_BLOCKS_ OHM DT_L_P3_A_GOOD_CHOKE_N
+                          DT_L_P3_CONNECTING_IT_NTHE_SIGNAL_MUST_GO_THROUGH_THE_SHI
+                          DT_L_P3_TWO_SHORT_CLIP_LEADS_WILL_DO_FOR_A_CHOKE_WOUND_WI
 #ifdef DT_CHOKE_JIG
-                          "#6M AND 2M\nOn 6m and 2m the leads are part of what is measured. MEASURE there reads them first: joined, then parted.\n"
+                          DT_L_P3_6M_AND_2M_NON_6M_AND_2M_THE_LEADS_ARE_PART_OF_WHA
 #endif
-                          "Select a band to see its curve in Loss / Gain.";
+                          DT_L_P3_SELECT_A_BAND_TO_SEE_ITS_CURVE_IN_LOSS_GAIN;
 #endif
   case V_CHART:
 #ifdef DT_S21
     if (U.chart == DT_CHART_LOSS)
-                   return "#LOSS / GAIN\nWhat gets from PORT 1 to PORT 2, in dB: 0 is everything, " MINUS "20 is a hundredth of the power. Above 0 is gain. For filters, attenuators, cable loss and chokes.\n"
-                          "Roll the jog to move the marker or tap the chart. WIDE shows from a third of the band's frequency to three times it, BAND the band itself. FILTER reads the curve for you.\n"
-                          "#THRU\nThe ports must be calibrated together once: join PORT 1 to PORT 2 with the cables you will use, and nothing between. THRU asks for it.\n"
-                          "The H4 cannot tell less than about " MINUS "60 dB from nothing (less above 300 MHz).";
+                   return DT_L_P3_LOSS_GAIN_NWHAT_GETS_FROM_PORT_1_TO_PORT_2_IN_DB_ MINUS DT_L_P3_20_IS_A_HUNDREDTH_OF_THE_POWER_ABOVE_0_IS_GAIN_FO
+                          DT_L_P3_ROLL_THE_JOG_TO_MOVE_THE_MARKER_OR_TAP_THE_CHART_
+                          DT_L_P3_THRU_NTHE_PORTS_MUST_BE_CALIBRATED_TOGETHER_ONCE__2
+                          DT_L_P3_THE_H4_CANNOT_TELL_LESS_THAN_ABOUT MINUS DT_L_P3_60_DB_FROM_NOTHING_LESS_ABOVE_300_MHZ;
 #endif
-                   return "#CHARTS\nSWR, Smith and R + jX across the band. Roll the jog to move the marker or tap the chart; its readings are at the top.\nPush the jog or press CHART for the next chart. The arrows step bands.\n"
-                          "On the Smith chart the green circle is SWR 2:1: inside it is under 2.";
-  case V_SAVED:    return "#SAVED RESULTS\nResults you saved in Antenna Check. Select one to lay its curve under a live sweep and see what your last change did.";
+                   return DT_L_P3_CHARTS_NSWR_SMITH_AND_R_JX_ACROSS_THE_BAND_ROLL_T
+                          DT_L_P3_ON_THE_SMITH_CHART_THE_GREEN_CIRCLE_IS_SWR_2_1_IN;
+  case V_SAVED:    return DT_L_P3_SAVED_RESULTS_NRESULTS_YOU_SAVED_IN_ANTENNA_CHECK;
 #ifdef DT_CUSTOM_RANGE
-  case V_CUSTOM:   return "#CUSTOM RANGE\nA band of your own, for a frequency that is not in the lists. Tap Start and End to type them, then Use this range.\n"
-                          "Antenna Check, the charts and Tune Mode then work on it, and the sweep shows exactly what you typed.\n"
-                          "#CALIBRATION\nIt uses a calibration that covers the whole range. If none does, Calibrate opens, with This band only for just this range.\n"
+  case V_CUSTOM:   return DT_L_P3_CUSTOM_RANGE_NA_BAND_OF_YOUR_OWN_FOR_A_FREQUENCY_
+                          DT_L_P3_ANTENNA_CHECK_THE_CHARTS_AND_TUNE_MODE_THEN_WORK_
+                          DT_L_P3_CALIBRATION_NIT_USES_A_CALIBRATION_THAT_COVERS_TH
 #if defined(DT_V2) && defined(DT_CAL_EVERYTHING)   // (a port without it still has the line below: to be dropped with its next test file)
-                          "Or calibrate 1 MHz to 1 GHz once: any range inside it then opens without that, with rough readings.\n"
+                          DT_L_P3_OR_CALIBRATE_1_MHZ_TO_1_GHZ_ONCE_ANY_RANGE_INSIDE
 #else
-                          "Or calibrate Everything once: any range from 1.5 to 1000 MHz then opens without that, with rough readings.\n"
+                          DT_L_P3_OR_CALIBRATE_EVERYTHING_ONCE_ANY_RANGE_FROM_1_5_T
 #endif
-                          "One range is kept, also when the unit is off. In Antenna Check the arrows step to the amateur band above or below it.";
+                          DT_L_P3_ONE_RANGE_IS_KEPT_ALSO_WHEN_THE_UNIT_IS_OFF_IN_AN;
 #endif
   case V_SETTINGS: return DT_L_HELP_SET_1
                           DT_L_HELP_SET_ITU
@@ -1065,9 +1065,9 @@ static void dt_build_model(void) {
     break;
   }
   case V_CAL_SETUP:
-    M.screen = DT_SCR_LIST; M.title = "CALIBRATE"; M.cal = dt_cal_state();
+    M.screen = DT_SCR_LIST; M.title = DT_L_P3_CALIBRATE; M.cal = dt_cal_state();
     for (int i = 0; i < DT_CAL_PRESETS; i++) M.items[i].value = dt_cal_ranges[i].span;
-    M.items[0].label = "HF all bands"; M.items[1].label = "VHF / UHF"; M.items[2].label = "LoRa / 33cm";
+    M.items[0].label = DT_L_P3_HF_ALL_BANDS; M.items[1].label = "VHF / UHF"; M.items[2].label = "LoRa / 33cm";
 #ifdef DT_V2
 #ifdef DT_F1
     M.items[3].label = "1 to 1.3 GHz";
@@ -1080,18 +1080,18 @@ static void dt_build_model(void) {
 #endif
 #endif
     M.n_items = DT_CAL_PRESETS;
-    if (dt_band >= 0) { M.items[DT_CAL_PRESETS].label = "This band only"; M.items[DT_CAL_PRESETS].value = dt_bands[dt_band].name; M.n_items = DT_CAL_PRESETS + 1; }
-    M.note = "You need the OPEN, SHORT and LOAD from the kit. Takes about a minute, and every band in the range is then ready to measure.";
+    if (dt_band >= 0) { M.items[DT_CAL_PRESETS].label = DT_L_P3_THIS_BAND_ONLY; M.items[DT_CAL_PRESETS].value = dt_bands[dt_band].name; M.n_items = DT_CAL_PRESETS + 1; }
+    M.note = DT_L_P3_YOU_NEED_THE_OPEN_SHORT_AND_LOAD_FROM_THE_KIT_TAK;
 #ifdef DT_CAL_EVERYTHING
 #ifdef DT_V2
     M.items[3].label = "1 GHz to 3 GHz";
-    M.items[DT_CAL_WIDE].label = "1 MHz to 1 GHz (rough)";
+    M.items[DT_CAL_WIDE].label = DT_L_P3_1_MHZ_TO_1_GHZ_ROUGH;
     if (U.sel == DT_CAL_WIDE)
-      M.note = "One rough calibration from 1 to 1000 MHz. DipStick uses it only where none of the others reaches, so custom ranges open without calibrating.";
+      M.note = DT_L_P3_ONE_ROUGH_CALIBRATION_FROM_1_TO_1000_MHZ_DIPSTICK;
 #else
-    M.items[DT_CAL_WIDE].label = "Everything";
+    M.items[DT_CAL_WIDE].label = DT_L_P3_EVERYTHING_2;
     if (U.sel == DT_CAL_WIDE)
-      M.note = "One rough calibration from 1.5 to 1000 MHz. DipStick uses it only where none of the others reaches, so custom ranges open without calibrating.";
+      M.note = DT_L_P3_ONE_ROUGH_CALIBRATION_FROM_1_5_TO_1000_MHZ_DIPSTI;
 #endif
 #endif
 #ifdef DT_CAL_MANAGE
@@ -1103,24 +1103,24 @@ static void dt_build_model(void) {
       M.items[i].value_good = 1;
       if (U.sel == i)
 #ifdef DT_CAL_EVERYTHING
-        M.note = i == DT_CAL_WIDE ? "Calibrated on this unit. DipStick uses it only where none of the others reaches."
-                                  : "Calibrated on this unit. Do it again after you change cables or adapters.";
+        M.note = i == DT_CAL_WIDE ? DT_L_P3_CALIBRATED_ON_THIS_UNIT_DIPSTICK_USES_IT_ONLY_WHE
+                                  : DT_L_P3_CALIBRATED_ON_THIS_UNIT_DO_IT_AGAIN_AFTER_YOU_CHA;
 #else
-        M.note = "Calibrated on this unit. Do it again after you change cables or adapters.";
+        M.note = DT_L_P3_CALIBRATED_ON_THIS_UNIT_DO_IT_AGAIN_AFTER_YOU_CHA;
 #endif
     }
 #endif
     if (U.cal_armed) {                             // dt_cal_start(): another band uses the calibration it would replace
-      M.items[U.sel].value = "press again"; M.items[U.sel].value_warn = 1;
+      M.items[U.sel].value = DT_L_PRESS_AGAIN; M.items[U.sel].value_warn = 1;
       M.note = dt_cal_warn;
     }
-    dt_set_keys("MENU", "UP", "DOWN", "START");
+    dt_set_keys("MENU", DT_L_UP, DT_L_DOWN, DT_L_P3_START);
 #ifdef DT_CAL_MANAGE
     if (!U.cal_armed && dt_cal_row_slot(U.sel) >= 0) {   // a calibration to remove: CLEAR, twice
-      M.keys[3] = "CLEAR"; M.keys[4] = "START";
+      M.keys[3] = DT_L_P2_CLEAR; M.keys[4] = DT_L_P3_START;
       if (U.clr_armed) {
-        M.items[U.sel].value = "press again"; M.items[U.sel].value_warn = 1; M.items[U.sel].value_good = 0;
-        M.note = "CLEAR again removes this calibration. What used it then uses the next one that covers it.";
+        M.items[U.sel].value = DT_L_PRESS_AGAIN; M.items[U.sel].value_warn = 1; M.items[U.sel].value_good = 0;
+        M.note = DT_L_P3_CLEAR_AGAIN_REMOVES_THIS_CALIBRATION_WHAT_USED_IT;
       }
     }
 #endif
@@ -1134,22 +1134,22 @@ static void dt_build_model(void) {
       M.cal_thru = 1;
       // After the three steps it can be skipped. Opened from a PORT 2 screen there is nothing to
       // skip: the way out is one step back, and says so
-      dt_set_keys(U.thru_ret ? "BACK" : "SKIP", U.cal_busy ? "MEASURING" : U.cal_warn ? "MEASURE AGAIN" : "MEASURE", NULL, NULL);
+      dt_set_keys(U.thru_ret ? DT_L_BACK : DT_L_P3_SKIP, U.cal_busy ? DT_L_P2_MEASURING : U.cal_warn ? DT_L_P3_MEASURE_AGAIN : DT_L_P2_MEASURE, NULL, NULL);
       break;
     }
 #endif
-    if (U.cal_busy)      dt_set_keys("BACK", "MEASURING", NULL, NULL);
+    if (U.cal_busy)      dt_set_keys(DT_L_BACK, DT_L_P2_MEASURING, NULL, NULL);
 #ifdef DT_DEEPVNA
-    else if (U.cal_warn == 6) dt_set_keys("BACK", "MEASURE AGAIN", NULL, NULL);
-    else if (U.cal_warn == 7) dt_set_keys("BACK", "REDO OPEN", NULL, NULL);
+    else if (U.cal_warn == 6) dt_set_keys(DT_L_BACK, DT_L_P3_MEASURE_AGAIN, NULL, NULL);
+    else if (U.cal_warn == 7) dt_set_keys(DT_L_BACK, DT_L_P3_REDO_OPEN, NULL, NULL);
 #endif
-    else if (U.cal_warn == 5) dt_set_keys("BACK", "REDO OPEN", NULL, NULL);
-    else if (U.cal_warn == 4) dt_set_keys("BACK", "IGNORE", "REDO OPEN", NULL);
-    else if (U.cal_warn) dt_set_keys("BACK", "IGNORE", "MEASURE AGAIN", NULL);
-    else                 dt_set_keys("BACK", "MEASURE", NULL, NULL);
+    else if (U.cal_warn == 5) dt_set_keys(DT_L_BACK, DT_L_P3_REDO_OPEN, NULL, NULL);
+    else if (U.cal_warn == 4) dt_set_keys(DT_L_BACK, DT_L_P3_IGNORE, DT_L_P3_REDO_OPEN, NULL);
+    else if (U.cal_warn) dt_set_keys(DT_L_BACK, DT_L_P3_IGNORE, DT_L_P3_MEASURE_AGAIN, NULL);
+    else                 dt_set_keys(DT_L_BACK, DT_L_P2_MEASURE, NULL, NULL);
     break;
   case V_CAL_DONE: {
-    M.screen = DT_SCR_CAL_DONE; M.title = "CALIBRATE"; M.cal = 1; M.cal_save_bad = U.cal_save_bad;
+    M.screen = DT_SCR_CAL_DONE; M.title = DT_L_P3_CALIBRATE; M.cal = 1; M.cal_save_bad = U.cal_save_bad;
 #ifdef DT_S21
     M.cal_thru = (cal_status & CALSTAT_ET) != 0;
 #endif
@@ -1180,10 +1180,10 @@ static void dt_build_model(void) {
       M.cal_bands = span;
     } else M.cal_bands = "-";
 #ifdef DT_CAL_EVERYTHING
-    if (U.cal_range == DT_CAL_WIDE) { M.cal_rough = 1; M.cal_band_n = 0; M.cal_bands = "any, roughly"; }
+    if (U.cal_range == DT_CAL_WIDE) { M.cal_rough = 1; M.cal_band_n = 0; M.cal_bands = DT_L_P3_ANY_ROUGHLY; }
 #endif
     M.key_wide_last = 1;
-    dt_set_keys("MENU", "REDO", "ANTENNA CHECK", NULL);
+    dt_set_keys("MENU", DT_L_P3_REDO, DT_L_P2_ANTENNA_CHECK, NULL);
     break;
   }
   case V_SETTINGS: {
@@ -1257,7 +1257,7 @@ static void dt_build_model(void) {
     break;
 #endif
   case V_ABOUT:
-    M.screen = DT_SCR_ABOUT; M.title = "ABOUT";
+    M.screen = DT_SCR_ABOUT; M.title = DT_L_P3_ABOUT;
     M.stamp = U.about_taps >= 5;                     // easter egg: tap the About screen 5 times
 #if defined(DT_FV2)
     M.version = dt_fv2_about[0] ? dt_fv2_about : DT_VERSION " \x80 " DT_FV2_NAME DT_FV2_VERSION;
@@ -1273,7 +1273,7 @@ static void dt_build_model(void) {
     M.build = DT_BUILD_DAY " " DT_BUILD_HM;            // the Makefile's build number as a time, in UTC
 #endif
 #endif
-    dt_set_keys("BACK", NULL, NULL, NULL);
+    dt_set_keys(DT_L_BACK, NULL, NULL, NULL);
     break;
   case V_TUNE:
     M.screen = DT_SCR_TUNE; M.title = DT_L_P2_TUNE;
@@ -2027,9 +2027,9 @@ static void dt_cal_start(uint8_t range) {
       for (int b = 0; b < DT_BANDS_ALL; b++)       // (the custom range counts as a band here)
         if (b != skip && dt_band_cal_slot(b) == s && !n++) first = b;
       if (n) {
-        strcpy(dt_cal_warn, "Replaces what "); strcat(dt_cal_warn, dt_bands[first].name);
-        strcat(dt_cal_warn, n > 1 ? " and others use" : " uses");
-        strcat(dt_cal_warn, ". START again.");
+        strcpy(dt_cal_warn, DT_L_P3_REPLACES_WHAT); strcat(dt_cal_warn, dt_bands[first].name);
+        strcat(dt_cal_warn, n > 1 ? DT_L_P3_AND_OTHERS_USE : DT_L_P3_USES);
+        strcat(dt_cal_warn, DT_L_P3_START_AGAIN);
         U.cal_armed = 1; U.dirty = true; return;
       }
     }
@@ -2037,7 +2037,7 @@ static void dt_cal_start(uint8_t range) {
 #ifdef DT_CAL_MANAGE
   if (inside && U.cal_armed < 2) {                 // name one, count the rest, and wait for START again
     int n = 0;
-    const char *name = "older";                    // one no band has as its own: made for a custom range since changed
+    const char *name = DT_L_P3_OLDER;                    // one no band has as its own: made for a custom range since changed
     for (int id = 0; id < SAVEAREA_MAX; id++) n += inside >> id & 1;
     for (int b = DT_BANDS_ALL - 1; b >= 0; b--) {
       freq_t lo, hi;
@@ -2047,10 +2047,10 @@ static void dt_cal_start(uint8_t range) {
       if (q && (inside >> sl & 1) && q->_cal_frequency0 == lo && q->_cal_frequency1 == hi) name = dt_bands[b].name;
     }
     char *w = dt_cal_warn;                         // "Replaces your 20m calibration and 2 more. START again."
-    strcpy(w, "Replaces your "); strcat(w, name); strcat(w, " calibration");
-    if (n > 1) { strcat(w, " and "); dt_fmt_uint(w + strlen(w), (uint32_t)(n - 1)); strcat(w, " more"); }
-    else strcat(w, " too");
-    strcat(w, ". START again.");
+    strcpy(w, DT_L_P3_REPLACES_YOUR); strcat(w, name); strcat(w, DT_L_P3_CALIBRATION);
+    if (n > 1) { strcat(w, DT_L_P3_AND); dt_fmt_uint(w + strlen(w), (uint32_t)(n - 1)); strcat(w, DT_L_P3_MORE); }
+    else strcat(w, DT_L_P3_TOO);
+    strcat(w, DT_L_P3_START_AGAIN);
     U.cal_armed = 2; U.dirty = true; return;
   }
 #endif

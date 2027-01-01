@@ -899,26 +899,26 @@ static void port_arrow(void) {
   dt_text(DT_W / 2, 26, &dt_font_big, T->accent_text, DT_CENTER, "PORT 1");
   dt_text(DT_W / 2, 54, &dt_font_small, T->muted, DT_CENTER, "S11 " MDOT " PORT 2 is not used");
 }
-#define DT_PORT1_HINT "Screw the OPEN onto PORT 1. Finger-tight is enough."
+#define DT_PORT1_HINT DT_L_P3_SCREW_THE_OPEN_ONTO_PORT_1_FINGER_TIGHT_IS_ENOUGH
 #else
-#define DT_PORT1_HINT "Screw the OPEN onto PORT 1, the connector the arrow points at. Finger-tight is enough."
+#define DT_PORT1_HINT DT_L_P3_SCREW_THE_OPEN_ONTO_PORT_1_THE_CONNECTOR_THE_ARRO
 static void port_arrow(void) {
   // H4 held with the ports on top: PORT 1 (S11) top right, PORT 2 top left
   static const int16_t arrow[] = {281, 2, 305, 32, 291, 32, 291, 84, 271, 84, 271, 32, 257, 32};
   dt_poly(arrow, 7, T->accent);
   dt_text(250, 34, &dt_font_big, T->accent_text, DT_RIGHT, "PORT 1");
-  dt_text(250, 60, &dt_font_small, T->muted, DT_RIGHT, "S11 " MDOT " top right");
+  dt_text(250, 60, &dt_font_small, T->muted, DT_RIGHT, "S11 " MDOT DT_L_P3_TOP_RIGHT);
   dt_rect(53, 0, 16, 9, T->border);
   dt_rect(57, 9, 8, 5, T->border);
   dt_text(61, 20, &dt_font_small, T->muted, DT_CENTER, "PORT 2");
-  dt_text(61, 34, &dt_font_small, T->muted, DT_CENTER, "not used");
+  dt_text(61, 34, &dt_font_small, T->muted, DT_CENTER, DT_L_P3_NOT_USED);
 }
 #endif
 
 static void cal_header(const dt_model_t *m, int y, const char *right) {
   char b[48], *p;
   dt_hline(0, y, DT_W, 1, T->border);
-  p = cat(b, "CALIBRATE " MDOT " ");
+  p = cat(b, DT_L_P3_CALIBRATE_2 MDOT " ");
   p = cat(p, m->cal_name ? m->cal_name : "");
   dt_text(14, y + 6, &dt_font_small, T->accent_text, DT_LEFT, dt_strdup(b));
   dt_text(DT_W - 14, y + 6, &dt_font_small, T->muted, DT_RIGHT, right);
@@ -933,14 +933,14 @@ static void cal_header(const dt_model_t *m, int y, const char *right) {
 static void build_cal_step(const dt_model_t *m) {
   char b[80], step[16];
   dt_text(DT_W / 2, 10, &dt_font_big, T->accent_text, DT_CENTER, "PORT 1");
-  char *p = cat(step, "STEP "); p = dt_fmt_uint(p, m->cal_step + 1); cat(p, " OF 3");
+  char *p = cat(step, DT_L_P3_STEP); p = dt_fmt_uint(p, m->cal_step + 1); cat(p, DT_L_P3_OF_3);
   cal_header(m, 38, dt_strdup(step));
-  p = cat(b, "Attach the "); cat(p, cal_part[m->cal_step]);
+  p = cat(b, DT_L_P3_ATTACH_THE); cat(p, cal_part[m->cal_step]);
   dt_text(18, 66, &dt_font_big, T->strong, DT_LEFT, dt_strdup(b));
   if (m->cal_step == 0)
-    wrap(18, 96, DT_W - 36, &dt_font_small, T->para, "Screw the OPEN onto PORT 1. Finger-tight is enough.", 15);
+    wrap(18, 96, DT_W - 36, &dt_font_small, T->para, DT_L_P3_SCREW_THE_OPEN_ONTO_PORT_1_FINGER_TIGHT_IS_ENOUGH, 15);
   else {
-    p = cat(b, "Swap in the "); p = cat(p, cal_part[m->cal_step]); cat(p, " on PORT 1, then MEASURE.");
+    p = cat(b, DT_L_P3_SWAP_IN_THE); p = cat(p, cal_part[m->cal_step]); cat(p, DT_L_P3_ON_PORT_1_THEN_MEASURE);
     wrap(18, 96, DT_W - 36, &dt_font_small, T->para, dt_strdup(b), 15);
   }
   int y = 134, rh = 30;
@@ -952,14 +952,14 @@ static void build_cal_step(const dt_model_t *m) {
     dt_text(18, y + (rh - dt_font_body.height) / 2, &dt_font_body, T->muted, DT_LEFT, dt_strdup(n));
     dt_text(40, y + (rh - dt_font_big.height) / 2, &dt_font_big, cur ? T->accent_text : done ? T->muted : T->text, DT_LEFT, cal_part[i]);
     if (cur && m->cal_busy)
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, "measuring...");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, DT_L_P3_MEASURING);
     else if (cur && m->cal_warn)
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, "check part");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, DT_L_P3_CHECK_PART);
     else if (cur) {
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, "now");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, DT_L_P3_NOW);
       tri_right(DT_W - 44, y + rh / 2, 5, T->accent_text);
     } else if (done) {
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->good, DT_RIGHT, "done");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->good, DT_RIGHT, DT_L_P3_DONE);
       check_mark(DT_W - 56, y + rh / 2 - 5, 10, 2, T->good);
     } else if (i == 2)
       dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->muted, DT_RIGHT, "50 " OHM);
@@ -970,18 +970,18 @@ static void build_cal_step(const dt_model_t *m) {
     dt_frame(14, y, DT_W - 28, 46, 2, T->warn);
     if (warn == 4 || warn == 5) {                  // 4: OPEN like the LOAD, 5: OPEN and SHORT the same part
       dt_text(24, y + 6, &dt_font_body, T->warn, DT_LEFT,
-              warn == 5 ? "OPEN and SHORT match" : m->cal_step == 2 ? "OPEN and LOAD match" : "OPEN read like a LOAD");
-      dt_text(24, y + 25, &dt_font_small, T->muted, DT_LEFT, "Put the OPEN on PORT 1, press REDO.");
+              warn == 5 ? DT_L_P3_OPEN_AND_SHORT_MATCH : m->cal_step == 2 ? DT_L_P3_OPEN_AND_LOAD_MATCH : DT_L_P3_OPEN_READ_LIKE_A_LOAD);
+      dt_text(24, y + 25, &dt_font_small, T->muted, DT_LEFT, DT_L_P3_PUT_THE_OPEN_ON_PORT_1_PRESS_REDO);
     } else {
-      p = cat(b, "That reads like ");
-      cat(p, warn == 1 ? "an OPEN" : warn == 2 ? "a SHORT" : "a LOAD");
+      p = cat(b, DT_L_P3_THAT_READS_LIKE);
+      cat(p, warn == 1 ? DT_L_P3_AN_OPEN : warn == 2 ? DT_L_P3_A_SHORT : DT_L_P3_A_LOAD);
       dt_text(24, y + 6, &dt_font_body, T->warn, DT_LEFT, dt_strdup(b));
-      p = cat(b, "Step "); p = dt_fmt_uint(p, m->cal_step + 1); p = cat(p, " needs the ");
+      p = cat(b, DT_L_P3_STEP_2); p = dt_fmt_uint(p, m->cal_step + 1); p = cat(p, DT_L_P3_NEEDS_THE);
       p = cat(p, cal_part[m->cal_step]); cat(p, ".");
       dt_text(24, y + 25, &dt_font_small, T->muted, DT_LEFT, dt_strdup(b));
     }
   } else
-    dt_text(18, y + 20, &dt_font_small, T->muted, DT_LEFT, "Parts are stamped O, S and L.");
+    dt_text(18, y + 20, &dt_font_small, T->muted, DT_LEFT, DT_L_P3_PARTS_ARE_STAMPED_O_S_AND_L);
   soft_keys(m);
 }
 #else
@@ -1003,23 +1003,23 @@ static void build_cal_step(const dt_model_t *m) {
     dt_rect(71, 70, 200, 14, T->accent);
     dt_text(92, 22, &dt_font_big, T->accent_text, DT_LEFT, "PORT 2");
     dt_text(250, 22, &dt_font_big, T->accent_text, DT_RIGHT, "PORT 1");
-    dt_text(DT_W / 2, 50, &dt_font_small, T->muted, DT_CENTER, "joined by a cable");
+    dt_text(DT_W / 2, 50, &dt_font_small, T->muted, DT_CENTER, DT_L_P3_JOINED_BY_A_CABLE);
 #endif
-    cal_header(m, 92, "OPTIONAL");
-    dt_text(18, 126, &dt_font_title, T->strong, DT_LEFT, "Connect the THRU");
-    wrap(18, 168, DT_W - 36, &dt_font_body, T->para, "Join PORT 1 to PORT 2 with a short cable, then press MEASURE.", 18);
+    cal_header(m, 92, DT_L_P3_OPTIONAL);
+    dt_text(18, 126, &dt_font_title, T->strong, DT_LEFT, DT_L_P3_CONNECT_THE_THRU);
+    wrap(18, 168, DT_W - 36, &dt_font_body, T->para, DT_L_P3_JOIN_PORT_1_TO_PORT_2_WITH_A_SHORT_CABLE_THEN_PRE, 18);
   } else {
 #endif
   port_arrow();
-  p = cat(step, "STEP "); p = dt_fmt_uint(p, m->cal_step + 1); cat(p, " OF 3");
+  p = cat(step, DT_L_P3_STEP); p = dt_fmt_uint(p, m->cal_step + 1); cat(p, DT_L_P3_OF_3);
   cal_header(m, 92, dt_strdup(step));
-  p = cat(b, "Attach the "); cat(p, cal_part[m->cal_step]);
+  p = cat(b, DT_L_P3_ATTACH_THE); cat(p, cal_part[m->cal_step]);
   dt_text(18, 126, &dt_font_title, T->strong, DT_LEFT, dt_strdup(b));
   if (m->cal_step == 0)
     wrap(18, 168, DT_W - 36, &dt_font_body, T->para,
          DT_PORT1_HINT, 18);
   else {
-    p = cat(b, "Swap in the "); p = cat(p, cal_part[m->cal_step]); cat(p, " on PORT 1, then press MEASURE.");
+    p = cat(b, DT_L_P3_SWAP_IN_THE); p = cat(p, cal_part[m->cal_step]); cat(p, DT_L_P3_ON_PORT_1_THEN_PRESS_MEASURE);
     wrap(18, 168, DT_W - 36, &dt_font_body, T->para, dt_strdup(b), 18);
   }
 #ifdef DT_S21
@@ -1034,18 +1034,18 @@ static void build_cal_step(const dt_model_t *m) {
     dt_text(18, y + (rh - dt_font_body.height) / 2, &dt_font_body, T->muted, DT_LEFT, dt_strdup(n));
     dt_text(40, y + (rh - dt_font_big.height) / 2, &dt_font_big, cur ? T->accent_text : done ? T->muted : T->text, DT_LEFT, cal_part[i]);
     if (cur && m->cal_busy)
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, "measuring...");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, DT_L_P3_MEASURING);
     else if (cur && m->cal_warn)
 #ifdef DT_S21
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, m->cal_thru ? "no signal" : "check part");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, m->cal_thru ? DT_L_P3_NO_SIGNAL : DT_L_P3_CHECK_PART);
 #else
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, "check part");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->warn, DT_RIGHT, DT_L_P3_CHECK_PART);
 #endif
     else if (cur) {
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, "now");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->accent_text, DT_RIGHT, DT_L_P3_NOW);
       tri_right(DT_W - 48, y + rh / 2, 5, T->accent_text);
     } else if (done) {
-      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->good, DT_RIGHT, "done");
+      dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->good, DT_RIGHT, DT_L_P3_DONE);
       check_mark(DT_W - 60, y + rh / 2 - 5, 10, 2, T->good);
     } else if (i == 2)
       dt_text(DT_W - 14, y + (rh - dt_font_small.height) / 2, &dt_font_small, T->muted, DT_RIGHT, "50 " OHM);
@@ -1058,8 +1058,8 @@ static void build_cal_step(const dt_model_t *m) {
       dt_poly(t, 3, T->warn);
       dt_rect(27, y + 8, 2, 7, T->bg);
       dt_rect(27, y + 17, 2, 2, T->bg);
-      dt_text(50, y - 2, &dt_font_bodyb, T->warn, DT_LEFT, "PORT 2 HEARS NOTHING");
-      p = cat(b, "Put the cable on both ports, or "); p = cat(p, m->keys[0] ? m->keys[0] : "SKIP"); cat(p, ".");   // SKIP, or BACK to a PORT 2 screen
+      dt_text(50, y - 2, &dt_font_bodyb, T->warn, DT_LEFT, DT_L_P3_PORT_2_HEARS_NOTHING);
+      p = cat(b, DT_L_P3_PUT_THE_CABLE_ON_BOTH_PORTS_OR); p = cat(p, m->keys[0] ? m->keys[0] : DT_L_P3_SKIP); cat(p, ".");   // SKIP, or BACK to a PORT 2 screen
       dt_text(50, y + 16, &dt_font_body, T->para, DT_LEFT, dt_strdup(b));
 #ifdef DT_DEEPVNA
       {
@@ -1072,7 +1072,7 @@ static void build_cal_step(const dt_model_t *m) {
       dt_frame(18, y + 2, 20, 20, 2, T->muted);
       dt_rect(27, y + 6, 2, 2, T->muted);
       dt_rect(27, y + 10, 2, 8, T->muted);
-      p = cat(b, "For the PORT 2 screens only. "); p = cat(p, m->keys[0] ? m->keys[0] : "SKIP"); cat(p, " keeps the calibration as it is.");   // SKIP, or BACK to a PORT 2 screen
+      p = cat(b, DT_L_P3_FOR_THE_PORT_2_SCREENS_ONLY); p = cat(p, m->keys[0] ? m->keys[0] : DT_L_P3_SKIP); cat(p, DT_L_P3_KEEPS_THE_CALIBRATION_AS_IT_IS);   // SKIP, or BACK to a PORT 2 screen
       wrap(50, y, DT_W - 68, &dt_font_body, T->muted, b, 18);
     }
     soft_keys(m);
@@ -1090,24 +1090,24 @@ static void build_cal_step(const dt_model_t *m) {
     int warn = m->cal_warn;
 #ifdef DT_DEEPVNA
     if (warn == 6 || warn == 7) {
-      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, warn == 6 ? "Measurement failed" : "Invalid calibration");
-      msg = warn == 6 ? "Check the connection and measure again." : "Redo OPEN and repeat all three steps.";
+      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, warn == 6 ? DT_L_P3_MEASUREMENT_FAILED : DT_L_P3_INVALID_CALIBRATION);
+      msg = warn == 6 ? DT_L_P3_CHECK_THE_CONNECTION_AND_MEASURE_AGAIN : DT_L_P3_REDO_OPEN_AND_REPEAT_ALL_THREE_STEPS;
     } else
 #endif
     if (warn == 4) {
       bool alike = m->cal_step == 2;                 // found at the LOAD step: which of the two was wrong is not known
-      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, alike ? "OPEN and LOAD match" : "OPEN read like a LOAD");
-      msg = alike ? "One of them was the wrong part. Put the OPEN on PORT 1 and press REDO OPEN."
-                  : "Put the OPEN back on PORT 1 and press REDO OPEN.";
+      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, alike ? DT_L_P3_OPEN_AND_LOAD_MATCH : DT_L_P3_OPEN_READ_LIKE_A_LOAD);
+      msg = alike ? DT_L_P3_ONE_OF_THEM_WAS_THE_WRONG_PART_PUT_THE_OPEN_ON_PO
+                  : DT_L_P3_PUT_THE_OPEN_BACK_ON_PORT_1_AND_PRESS_REDO_OPEN;
     } else if (warn == 5) {                          // the OPEN and SHORT steps measured the same part
-      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, "OPEN and SHORT match");
-      msg = "One of them was the wrong part. Put the OPEN on PORT 1 and press REDO OPEN.";   // two lines: three ran over the frame
+      dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, DT_L_P3_OPEN_AND_SHORT_MATCH);
+      msg = DT_L_P3_ONE_OF_THEM_WAS_THE_WRONG_PART_PUT_THE_OPEN_ON_PO;   // two lines: three ran over the frame
     } else {
-      p = cat(b, "That reads like ");
-      p = cat(p, warn == 1 ? "an OPEN" : warn == 2 ? "a SHORT" : "a LOAD");
+      p = cat(b, DT_L_P3_THAT_READS_LIKE);
+      p = cat(p, warn == 1 ? DT_L_P3_AN_OPEN : warn == 2 ? DT_L_P3_A_SHORT : DT_L_P3_A_LOAD);
       dt_text(60, y + 12, &dt_font_big, T->warn, DT_LEFT, dt_strdup(b));
-      p = cat(b, "Step "); p = dt_fmt_uint(p, m->cal_step + 1); p = cat(p, " needs the ");
-      p = cat(p, cal_part[m->cal_step]); cat(p, ". Check the part on PORT 1 and measure again.");
+      p = cat(b, DT_L_P3_STEP_2); p = dt_fmt_uint(p, m->cal_step + 1); p = cat(p, DT_L_P3_NEEDS_THE);
+      p = cat(p, cal_part[m->cal_step]); cat(p, DT_L_P3_CHECK_THE_PART_ON_PORT_1_AND_MEASURE_AGAIN);
     }
     wrap(60, y + 40, DT_W - 88, &dt_font_body, T->para, msg ? msg : dt_strdup(b), 17);
   } else {
@@ -1115,7 +1115,7 @@ static void build_cal_step(const dt_model_t *m) {
     dt_rect(27, y + 6, 2, 2, T->muted);
     dt_rect(27, y + 10, 2, 8, T->muted);
     wrap(50, y, DT_W - 68, &dt_font_body, T->muted,
-         "The parts are usually stamped O, S and L. A wrong part is caught at the next step.", 18);
+         DT_L_P3_THE_PARTS_ARE_USUALLY_STAMPED_O_S_AND_L_A_WRONG_P, 18);
   }
   soft_keys(m);
 }
@@ -1139,40 +1139,40 @@ static void build_cal_done(const dt_model_t *m) {
     dt_frame(18, 40, 48, 48, 3, T->warn);
     dt_rect(39, 50, 6, 18, T->warn);           // drawn "!" (the title font has no '!')
     dt_rect(39, 73, 6, 6, T->warn);
-    dt_text(80, 40, &dt_font_title, T->warn, DT_LEFT, "Not saved");
+    dt_text(80, 40, &dt_font_title, T->warn, DT_LEFT, DT_L_P3_NOT_SAVED);
 #ifdef DT_DEEPVNA
     dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, "Flash write or verify failed");
     wrap(18, 112, DT_W - 36, &dt_font_body, T->para,
          "Previous session restored. A pending journal may need recovery. REDO to retry calibration.", 18);
 #else
-    dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, DT_SMALL ? "Flash didn't keep it" : "Measured, but flash didn't keep it");
+    dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, DT_SMALL ? DT_L_P3_FLASH_DIDN_T_KEEP_IT : DT_L_P3_MEASURED_BUT_FLASH_DIDN_T_KEEP_IT);
     wrap(18, 112, DT_W - 36, &dt_font_body, T->para, DT_SMALL
-         ? "The calibration works until you switch off, but it did not save. Try once more; if it fails again, please open an issue on GitHub." :
-         "The calibration works until you switch off, but it did not save. On H4s whose chip reports 128 KB of flash, "
-         "the upper flash is not guaranteed. Try once more; if it fails again, please open an issue on GitHub.", 18);
+         ? DT_L_P3_THE_CALIBRATION_WORKS_UNTIL_YOU_SWITCH_OFF_BUT_IT :
+         DT_L_P3_THE_CALIBRATION_WORKS_UNTIL_YOU_SWITCH_OFF_BUT_IT_2
+         DT_L_P3_THE_UPPER_FLASH_IS_NOT_GUARANTEED_TRY_ONCE_MORE_I, 18);
 #endif
     soft_keys(m);
     return;
   }
   dt_frame(18, 40, 48, 48, 3, T->good);
   check_mark(28, 52, 28, 5, T->good);
-  dt_text(80, 40, &dt_font_title, T->strong, DT_LEFT, "Calibrated");
+  dt_text(80, 40, &dt_font_title, T->strong, DT_LEFT, DT_L_P3_CALIBRATED);
 #ifdef DT_S21
-  dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, m->cal_thru ? "open, short, load " MDOT " THRU to PORT 2" : "PORT 1 " MDOT " open, short, load");
+  dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, m->cal_thru ? DT_L_P3_OSL_SUMMARY MDOT DT_L_P3_THRU_SUMMARY : "PORT 1 " MDOT DT_L_P3_OSL_SUMMARY_SUFFIX);
 #else
-  dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, "PORT 1 " MDOT " open, short, load");
+  dt_text(80, 76, &dt_font_small, T->muted, DT_LEFT, "PORT 1 " MDOT DT_L_P3_OSL_SUMMARY_SUFFIX);
 #endif
   int y = 112, rh = DT_SMALL ? 28 : 32;
   dt_hline(0, y - 1, DT_W, 1, T->border);
   p = dt_fmt_freq(b, m->cal_lo); p = cat(p, " " NDASH " "); dt_fmt_freq(p, m->cal_hi);
-  row(y, rh, "RANGE", dt_strdup(b), T->text); y += rh;
+  row(y, rh, DT_L_P3_RANGE, dt_strdup(b), T->text); y += rh;
   dt_fmt_uint(b, m->cal_points);
   row(y, rh, "POINTS", dt_strdup(b), T->text); y += rh;
   highlight(y, rh, T->accent);
-  dt_text(18, y + (rh - dt_font_body.height) / 2, &dt_font_body, T->muted, DT_LEFT, "SAVED AS");
+  dt_text(18, y + (rh - dt_font_body.height) / 2, &dt_font_body, T->muted, DT_LEFT, DT_L_P3_SAVED_AS);
   dt_text(DT_W - 14, y + (rh - dt_font_body.height) / 2, &dt_font_body, T->accent_text, DT_RIGHT, m->cal_name);
   y += rh;
-  row(y, rh, "READY BANDS", m->cal_bands, T->text); y += rh;
+  row(y, rh, DT_L_P3_READY_BANDS, m->cal_bands, T->text); y += rh;
   y += 14;
 #if !DT_SMALL        // 2.8": the READY BANDS row already names the range
   // Five to a row; a long name ("GMRS/FRS") gets a wider box, and the row wraps when it is full
@@ -1193,16 +1193,16 @@ static void build_cal_done(const dt_model_t *m) {
   if (m->cal_rough)
     wrap(18, y, DT_W - 36, &dt_font_body, T->para,
 #ifdef DT_V2
-         "DipStick uses this one wherever no other calibration reaches, so any range from 1 to 1000 MHz now opens without calibrating. "
+         DT_L_P3_DIPSTICK_USES_THIS_ONE_WHEREVER_NO_OTHER_CALIBRAT
 #else
-         "DipStick uses this one wherever no other calibration reaches, so any range from 1.5 to 1000 MHz now opens without calibrating. "
+         DT_L_P3_DIPSTICK_USES_THIS_ONE_WHEREVER_NO_OTHER_CALIBRAT_2
 #endif
-         "It is rough: its points are 5 MHz apart. For accurate readings, calibrate the range or the band as well.", 18);
+         DT_L_P3_IT_IS_ROUGH_ITS_POINTS_ARE_5_MHZ_APART_FOR_ACCURA, 18);
   else
 #endif
   wrap(18, y, DT_W - 36, &dt_font_body, T->para, DT_SMALL
-       ? "Every band preset in this range now uses it."
-       : "Every band preset in this range now uses this calibration. Redo it only if you change cables or adapters.", 18);
+       ? DT_L_P3_EVERY_BAND_PRESET_IN_THIS_RANGE_NOW_USES_IT
+       : DT_L_P3_EVERY_BAND_PRESET_IN_THIS_RANGE_NOW_USES_THIS_CAL, 18);
   soft_keys(m);
 }
 
@@ -1250,11 +1250,11 @@ static void build_about(const dt_model_t *m) {
   dt_text(48, 60, &dt_font_big, T->on_accent, DT_CENTER, "DT");
   dt_text(92, 42, &dt_font_title, T->strong, DT_LEFT, "DipStick");
 #ifdef DT_V2
-  dt_text(92, 73, &dt_font_smallb, T->accent_text, DT_LEFT, "Community built");    // for everyone who tests, reports and sends code
+  dt_text(92, 73, &dt_font_smallb, T->accent_text, DT_LEFT, DT_L_P3_COMMUNITY_BUILT);    // for everyone who tests, reports and sends code
 #else
   // The H4 draws nothing else in the bold small font, and the font is 3.2 KB: the regular one here
   // gives that room back (found by ukbodypilot, #225). The ports can follow at their next release.
-  dt_text(92, 73, &dt_font_small, T->accent_text, DT_LEFT, "Community built");    // for everyone who tests, reports and sends code
+  dt_text(92, 73, &dt_font_small, T->accent_text, DT_LEFT, DT_L_P3_COMMUNITY_BUILT);    // for everyone who tests, reports and sends code
 #endif
 #ifndef DT_V2
   if (m->build) dt_text(DT_W - 14, 73, &dt_font_small, T->muted, DT_RIGHT, m->build);
@@ -1278,19 +1278,19 @@ static void build_about(const dt_model_t *m) {
             DT_SMALL ? "Free and open source (GPL). Runs on the NanoVNA V2 firmware."
                      : "Free and open source (GPL). This port runs on the NanoVNA V2 firmware (nanovna-v2); DipStick was built on NanoVNA-D by DiSlord, from the original NanoVNA by edy555.", DT_SMALL ? 16 : 18) + 8;
 #else
-            DT_SMALL ? "Free and open source (GPL). Built on NanoVNA-D by DiSlord."
-                     : "Free and open source (GPL). Built on NanoVNA-D by DiSlord, from the original NanoVNA by edy555.", DT_SMALL ? 16 : 18) + 8;
+            DT_SMALL ? DT_L_P3_FREE_AND_OPEN_SOURCE_GPL_BUILT_ON_NANOVNA_D_BY_DI
+                     : DT_L_P3_FREE_AND_OPEN_SOURCE_GPL_BUILT_ON_NANOVNA_D_BY_DI_2, DT_SMALL ? 16 : 18) + 8;
 #endif
 #if !DT_SMALL
   y += wrap(18, y, DT_W - 36, &dt_font_small, T->muted,
-            "Text: Atkinson Hyperlegible, Braille Institute (SIL OFL). Presets: ideas from NanoAnalyzer by pcpackrat.", 15) + 10;
+            DT_L_P3_TEXT_ATKINSON_HYPERLEGIBLE_BRAILLE_INSTITUTE_SIL_, 15) + 10;
 #else
   y += 6;
 #endif
-  dt_text(DT_W / 2, y, &dt_font_body, T->strong, DT_CENTER, DT_SMALL ? "Scan to say thanks:" : "Enjoying DipStick? Scan to say thanks:");
+  dt_text(DT_W / 2, y, &dt_font_body, T->strong, DT_CENTER, DT_SMALL ? DT_L_P3_SCAN_TO_SAY_THANKS : DT_L_P3_ENJOYING_DIPSTICK_SCAN_TO_SAY_THANKS);
   y += DT_SMALL ? 20 : 22;
   const int scale = DT_SMALL ? 3 : 4, side = (dt_qr_coffee.n + 4) * scale, gap = (DT_W - 2 * side) / 3;
-  qr_block(gap, y, &dt_qr_coffee, scale, "Buy me a coffee");
+  qr_block(gap, y, &dt_qr_coffee, scale, DT_L_P3_BUY_ME_A_COFFEE);
   qr_block(DT_W - gap - side, y, &dt_qr_youtube, scale, "YouTube: Dude Tested");
   if (m->stamp) {                              // easter egg: 5 taps on this screen
     int sw = DT_W - 16, sh = 64, sx = 8, sy = 124;   // over the credits text
